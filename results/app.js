@@ -4,6 +4,9 @@ const link = (text, url) => Object.assign(el('a', text), {href:url});
 const fmt = x => typeof x === 'number' ? Number(x.toFixed(2)).toString() : '—';
 const nc = x => x ?? '—';
 const levels = {easy:'Easy',medium:'Medium',hard:'Hard'};
+const alternate='astra63-alt19';
+const signed = v => (v>0?'+':'')+fmt(v);
+const scoreGroup = score => score===100?'full':score===0?'zero':'partial';
 const states = {graded:'已出分',running:'运行中',queued:'排队中',error:'异常',pending:'待运行'};
 const stateScore = r => r?.score != null ? fmt(r.score) : states[r?.status] || r?.status || '待核实';
 const datasets = [
@@ -80,6 +83,14 @@ function draw(id,d){
    metrics:[['加权总分',fmt(s.weighted)],['有效回放',s.total+' / 90'],['满分任务',s.full+' / '+s.total],['工具调用',s.counts.calls.toLocaleString('en-US')],['观察图像',s.counts.observations.toLocaleString('en-US')]],
    cols:['得分','模型请求','执行步骤','仿真时长','录像'],
    values:r=>[fmt(r.score)+(r.timeout?' · 超时':''),r.requests,r.steps,fmt(r.ticks/120)+' s',r.cameras+' 路']});
+ }else if(id===alternate){
+  Object.assign(config,{
+   title:'6.3 Astra · 换实例复测',
+   note:'首轮未满分的 19 题各换一个同难度的验证实例，模型和评测设置保持一致。15 题更换了 seed，M1 三档和 P2 Hard 的 seed 固定为 0，场景配置不同。下方均分只比较这 19 题，首轮 90 题总分保持不变。',
+   metrics:[['复测满分',s.full+' / '+s.total],['首轮均分',fmt(s.original_mean)],['复测均分',fmt(s.mean)],['均分变化',signed(s.mean-s.original_mean)],['提高 / 持平 / 下降',[s.improved,s.tied,s.worse].join(' / ')]],
+   cols:['复测得分','首轮得分','分差','模型请求','录像'],
+   values:r=>[fmt(r.score)+(r.timeout?' · 超时':''),fmt(r.original.score),signed(r.delta),r.requests,r.cameras+' 路']
+  });
  }else if(id==='paired'){
   const p=s.paired_mean,stamp=new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Shanghai'}).format(new Date(d.as_of));
   Object.assign(config,{title:'6.2 Astra · 同布局相机对照',note:'每题固定验证实例与 seed，仅改变相机输入。两组均允许 Agent reset，按最后一次尝试评分，每题墙钟上限 6 小时。配对均分按题目平均，加权总分按 Mind、Act、Mind2Act 的 1∶1∶2 计算。快照时间 '+stamp+'（北京时间）。本次快照中，运行 '+(s.status_counts.running||0)+' 项，排队 '+(s.status_counts.queued||0)+' 项，异常 '+(s.status_counts.error||0)+' 项。',rows:paired(d.rows,'mode'),cols:['RGB','RGB-D','差值'],metrics:[['已出分',s.graded+' / '+s.total],['完整配对',s.complete_pairs+' / 90'],['配对均分 · RGB',fmt(p.rgb)],['配对均分 · RGB-D',fmt(p.rgbd)]],
@@ -101,6 +112,12 @@ function draw(id,d){
  }
  return config;
 }
+function harborDetails(r,heading){
+ const reason=r.timeout?'达到 30 分钟时限':({completed:'任务完成',policy_stop:'Agent 主动结束',task_failure:'任务失败',physics_budget:'物理时限结束'}[r.termination]||r.termination);
+ const d=block(heading,fields({'得分':fmt(r.score),'终止原因':reason,'模型请求':r.requests,'工具调用':r.calls,'观察图像':r.observations,'Agent 用时':fmt(r.wall_s/60)+' 分钟','仿真时长':fmt(r.ticks/120)+' 秒','评测 SDK':r.sdk,'Seed':r.seed,'实例 ID':r.case_id}));
+ d.append(replayLink(r.key),el('br'),link('仿真回放','./viewer/#run=validation-log/'+r.key+'&view=sim'),el('br'),link('下载 Verifier 报告','./reports/'+r.key+'.json'));
+ return d;
+}
 let events;
 async function showDetails(r){
  const target=$('detail-body'),dialog=$('details');
@@ -115,8 +132,11 @@ async function showDetails(r){
   }catch{if(target.renderToken===token)parent.append(el('p','工具时间记录暂时无法读取。'))}
  };
  if(active==='astra63'){
-  target.append(block('验证实例',fields({'得分':fmt(r.score),'终止原因':r.timeout?'达到 30 分钟时限':r.termination==='completed'?'任务完成':r.termination==='policy_stop'?'Agent 主动结束':r.termination,'模型请求':r.requests,'工具调用':r.calls,'观察图像':r.observations,'Agent 用时':fmt(r.wall_s/60)+' 分钟','仿真时长':fmt(r.ticks/120)+' 秒','评测 SDK':r.sdk,'实例 ID':r.case_id})),
-   replayLink(r.key),el('br'),link('仿真回放','./viewer/#run=validation-log/'+r.key+'&view=sim'),el('br'),link('下载 Verifier 报告','./reports/'+r.key+'.json'));
+  target.append(harborDetails(r,'验证实例'));
+ }else if(active===alternate){
+  const columns=el('div');columns.className='comparison';
+  columns.append(harborDetails(r,'复测 · 实例 '+String(r.instance_no).padStart(2,'0')),harborDetails(r.original,'首轮 · 实例 01'));
+  target.append(columns);
  }else if(active==='paired'){
   for(const [k,v] of Object.entries(r.variants)){
    const d=block(k==='rgb'?'RGB':'RGB-D',fields({'状态':states[v.status]||v.status,'协议分':v.score,'模型请求':v.requests,'Reset 次数':v.reset_count,'计分尝试':v.selected_attempt,'终止原因':v.termination,'Verifier 物理步':v.verifier?.ticks,'评分版本':v.verifier?.scoring_version,'验证实例':v.case_id,'Seed':v.seed}));target.append(d);if(v.status==='graded'){d.append(replayLink(k+'/'+r.cell.toLowerCase().replace('/','-')),el('br'));d.append(link('下载 Verifier 报告','./reports/'+k+'/'+r.cell.toLowerCase().replace('/','-')+'.json'));d.append(el('br'),motionLink(k,r.cell));addEvents(k+'/'+r.cell,d);}
@@ -144,20 +164,47 @@ async function showDetails(r){
 function filter(){
  if(!display)return;
  const term=$('q').value.trim().toLowerCase(), body=$('body');body.replaceChildren();
- const subset=display.rows.filter(r=>(!$('group').value||r.group===$('group').value)&&(!$('level').value||r.level===$('level').value)&&[r.cell,names[r.task],r.title].join(' ').toLowerCase().includes(term));
- for(const r of subset){const tr=el('tr'),td=el('td',r.task+' · '+(names[r.task]||r.title||r.task));td.append(el('small',r.group));tr.append(td,el('td',levels[r.level]));for(const v of display.values(r))tr.append(el('td',v));const cell=el('td'),b=el('button','详情');b.type='button';b.className='detail';b.setAttribute('aria-label',r.cell+' 详情');b.onclick=()=>showDetails(r);if(active==='astra63'){const a=replayLink(r.key);a.textContent='逐步回放';a.setAttribute('aria-label',r.cell+' 逐步回放');cell.append(a,' ')}cell.append(b);tr.append(cell);body.append(tr)}
+ const compare=active===alternate;
+ const subset=display.rows.filter(r=>(!$('group').value||r.group===$('group').value)&&(!$('level').value||r.level===$('level').value)&&(!compare||!$('outcome').value||scoreGroup(r.score)===$('outcome').value)&&[r.cell,names[r.task],r.title].join(' ').toLowerCase().includes(term));
+ for(const r of subset){
+  const tr=el('tr'),td=el('td',r.task+' · '+(names[r.task]||r.title||r.task));
+  td.append(el('small',r.group));tr.append(td,el('td',levels[r.level]));
+  for(const v of display.values(r))tr.append(el('td',v));
+  const cell=el('td'),b=el('button','详情');
+  b.type='button';b.className='detail';b.setAttribute('aria-label',r.cell+' 详情');b.onclick=()=>showDetails(r);
+  if(active==='astra63'||compare){
+   const addReplay=(row,label)=>{
+    const a=replayLink(row.key);a.textContent=label;a.setAttribute('aria-label',r.cell+' '+label);cell.append(a,' ');
+   };
+   if(compare){
+    tr.dataset.result=scoreGroup(r.score);
+    tr.dataset.change=r.delta>0?'gain':r.delta<0?'loss':'same';
+    addReplay(r,'复测回放');addReplay(r.original,'首轮回放');
+   }else addReplay(r,'逐步回放');
+  }
+  cell.append(b);tr.append(cell);body.append(tr);
+ }
  $('count').textContent=subset.length+' 条记录';if(!subset.length){const tr=el('tr'),cell=el('td','没有匹配的任务。');cell.colSpan=display.cols.length+3;tr.append(cell);body.append(tr)}
 }
 async function select(){
  const n=++generation;
- const [id,,file]=datasets.find(x=>x[0]===location.hash.slice(1))||datasets[0];
+ const hash=location.hash.slice(1), compare=hash===alternate;
+ const [study,,baseFile]=datasets.find(x=>x[0]===(compare?'astra63':hash))||datasets[0];
+ const id=compare?alternate:study, file=compare?alternate:baseFile;
  try{const data=await json(file);if(generation!==n)return;active=id;display=draw(id,data);display.source=data.source;
- for(const [k,a] of tabs){if(k===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ for(const [k,a] of tabs){if(k===study)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ $('harbor-runs').hidden=study!=='astra63';
+ for(const a of $('harbor-runs').querySelectorAll('a')){
+  if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+ $('score-filter').hidden=!compare;
+ $('outcome').value='';
  $('title').textContent=display.title;$('note').textContent=display.note;$('metrics').replaceChildren(...display.metrics.map(([a,b])=>metric(a,b)));$('download').href='./data/'+file+'.json';
  if(id==='astra63')showHarborScores(data.summary);else showPairedScores(id==='paired'&&data.summary.by_mode?data.summary:null);
- $('body').closest('table').classList.toggle('harbor-records',id==='astra63');
+ $('body').closest('table').classList.toggle('harbor-records',study==='astra63');
+ $('body').closest('table').classList.toggle('alternate',compare);
  const tr=el('tr');for(const name of ['任务','难度',...display.cols,'记录'])tr.append(el('th',name));$('head').replaceChildren(tr);filter();
  }catch(e){if(n===generation){display=null;showPairedScores(null);$('title').textContent='实验数据暂时无法读取';$('note').textContent=String(e);$('body').replaceChildren();$('metrics').replaceChildren();$('head').replaceChildren();$('count').textContent=''}}
 }
-for(const id of ['q','group','level'])$(id).addEventListener('input',filter);
+for(const id of ['q','group','level','outcome'])$(id).addEventListener('input',filter);
 $('close').onclick=()=>$('details').close();$('details').addEventListener('close',()=>{for(const v of $('details').querySelectorAll('video'))v.pause()});window.addEventListener('hashchange',select);select();

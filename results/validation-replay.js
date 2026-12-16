@@ -18,8 +18,12 @@ function frameURL(encoded) {
 }
 
 export async function loadValidationRun(key, taskList) {
-  const index = await read(new URL('./data/replays.json', import.meta.url));
+  const index = await read(new URL('./data/replays.json?v=alt19-1217', import.meta.url));
   if (!Object.hasOwn(index,key)) throw new Error('未知轨迹');
+  const harbor=key.startsWith('a63/'), alternate=key.startsWith('a63/alt19/');
+  const other=alternate?key.replace('a63/alt19/','a63/'):key.replace('a63/','a63/alt19/');
+  const counterpart=harbor && Object.hasOwn(index,other)
+    ? {key:other,label:alternate?'首轮回放':'复测回放',score:index[other].score} : null;
   const item = index[key], root = new URL('./motion/', import.meta.url).href, verifier = new URL('./reports/'+key+'.json', import.meta.url).href;
   const [trace, detail, report] = await Promise.all([
     read(root+'replay/'+key+'.json.gz',true), read(root+'detail/'+key+'.json.gz',true), read(verifier)
@@ -47,10 +51,11 @@ export async function loadValidationRun(key, taskList) {
       instruction:steps.find(s=>s.source==='user')?.message||'',started_at:detail.started_at,wall_s:detail.wall_s,
       physics_s:report.ticks==null?null:report.ticks/120,physics_budget_s:detail.physics_limit_ticks==null?null:detail.physics_limit_ticks/120,
       score:item.score,status:item.score>=100?'success':item.score>0?'partial':'unsolved',primary:true,termination:report.termination,
-      endLabel:item.tab==='astra63' ? ((report.timeout?'达到 30 分钟时限':({completed:'任务完成',policy_stop:'Agent 主动结束',physics_budget:'物理时限结束'}[report.termination]||report.termination))+' · SDK '+report.sdk) : null,
+      counterpart,
+      endLabel:harbor ? ((report.timeout?'达到 30 分钟时限':({completed:'任务完成',policy_stop:'Agent 主动结束',task_failure:'任务失败',physics_budget:'物理时限结束'}[report.termination]||report.termination))+' · SDK '+report.sdk) : null,
       step_count:steps.length,tool_calls:steps.reduce((n,s)=>n+s.calls.length,0),image_count:steps.reduce((n,s)=>n+s.images.length,0),
       error_steps:steps.filter(s=>s.error).map(s=>s.id),components:report.score_components,steps,
       attempts,selectedAttempt:detail.selected,videos:selected.videos,clock:selected.clock,cleanup,
-      downloads:{trajectory:root+'detail/'+key+'.json.gz',observations:root+'replay/'+key+'.json.gz',verifier,...(item.tab==='astra63'?{events:root+'events/'+key+'.jsonl.gz'}:{actions:root+key+'.jsonl.gz'})}};
+      downloads:{trajectory:root+'detail/'+key+'.json.gz',observations:root+'replay/'+key+'.json.gz',verifier,...(harbor?{events:root+'events/'+key+'.jsonl.gz'}:{actions:root+key+'.jsonl.gz'})}};
   } catch (error) {cleanup();throw error;}
 }

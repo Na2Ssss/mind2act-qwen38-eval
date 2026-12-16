@@ -334,7 +334,7 @@
     try {
       let trial;
       if (validationKey) {
-        const {loadValidationRun} = await import('../../validation-replay.js?release=astra63');
+        const {loadValidationRun} = await import('../../validation-replay.js?release=alt19-1217');
         trial = await loadValidationRun(validationKey,taskList);
       } else if (id.startsWith('task-') || archivedRetry) {
         const revision = record?.entry.revision;
@@ -386,7 +386,10 @@
     const initialPanel = params.has('step') || params.get('view') === 'agent' || !run.videos.length ? 'agent' : 'sim';
     const tabs = [['sim','仿真回放'],['agent','Agent 执行记录'],['result','评分与下载']];
     main.innerHTML=`
-      <a class="back-link" href="${esc(back)}">← ${fromStudy ? '验证集实验结果' : '任务档案'}</a>
+      <div class="run-links">
+        <a class="back-link" href="${esc(back)}">← ${fromStudy ? '验证集实验结果' : '任务档案'}</a>
+        ${run.counterpart ? `<a class="other-run" href="#${new URLSearchParams({run:'validation-log/'+run.counterpart.key,view:'agent'})}">${esc(run.counterpart.label)} · ${score(run.counterpart.score)} 分 →</a>` : ''}
+      </div>
       <section class="run-heading" data-suite="${esc(run.suite)}">
         <div><p class="eyebrow"><i></i>${esc(run.suite)} <span>/</span> ${esc(run.task)} <span>/</span> ${esc(run.difficulty||'Easy')}</p>
         <h1>${esc(run.title)}<span>${esc(run.task)}</span></h1>

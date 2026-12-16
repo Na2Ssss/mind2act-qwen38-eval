@@ -234,3 +234,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
 .run-token-usage dt {color:#526372}
 .run-token-usage dd {margin:3px 0;font-weight:620}
 .replay-view .review-provenance {margin:8px 0;color:#415864;font-size:14px}
+
+.run-links{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.45rem 1rem}
+.run-links .other-run{font-size:14px;color:#07574c;text-underline-offset:3px;font-weight:600}
+.run-links .other-run:hover{text-decoration:underline}

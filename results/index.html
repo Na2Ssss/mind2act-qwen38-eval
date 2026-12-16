@@ -1,10 +1,22 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14232f"><title>实验结果 · Mind2Act 轨迹档案</title><link rel="stylesheet" href="style.css?v=astra63"></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14232f"><title>实验结果 · Mind2Act 轨迹档案</title><link rel="stylesheet" href="style.css?v=alt19-1217"></head><body>
 <header><a class="brand" href="../"><b>m</b> Mind2Act</a><nav><a href="../">轨迹档案</a><a aria-current="page" href="./">实验结果</a><a href="https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/results/deepseek/m2-easy.html">DeepSeek 翻牌回放</a><a href="https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/results/qwen/m2-easy.html">Qwen 翻牌回放</a><a href="https://mind2act-world.com/">项目官网</a></nav></header>
 <main><div class="intro"><div><h1>实验结果</h1><p>按实验协议查看任务成绩、逐题对照和判分记录。</p></div><a class="outline" href="../">查看 Astra 轨迹回放</a></div>
-<nav id="studies" aria-label="选择实验"></nav><section aria-live="polite"><h2 id="title">读取实验数据…</h2><p id="note"></p><div id="metrics"></div><div class="scroll" id="paired-scores" hidden></div></section>
+<nav id="studies" aria-label="选择实验"></nav>
+<section aria-live="polite">
+<div class="bar">
+ <h2 id="title">读取实验数据…</h2>
+ <nav id="harbor-runs" aria-label="6.3 Astra 评测批次" hidden>
+  <a href="#astra63">首轮 · 90 题</a>
+  <a href="#astra63-alt19">换实例复测 · 19 题</a>
+ </nav>
+</div>
+<p id="note"></p><div id="metrics"></div><div class="scroll" id="paired-scores" hidden></div></section>
 <section class="records"><div class="bar"><h2>逐题记录</h2><a id="download" download>下载实验数据</a></div>
 <div class="filters"><label>任务<input type="search" id="q" placeholder="按编号或名称搜索"></label><label>能力<select id="group"><option value="">全部能力</option><option>Mind</option><option>Act</option><option>Mind2Act</option></select></label><label>难度<select id="level"><option value="">全部难度</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label></div>
-<p id="count" role="status"></p><div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div></section>
+<div class="bar"><p id="count" role="status"></p><label id="score-filter" hidden>复测得分
+<select id="outcome"><option value="">全部</option><option value="full">满分</option><option value="partial">部分得分</option><option value="zero">零分</option></select>
+</label></div>
+<div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div></section>
 <dialog id="details"><div class="bar"><h2 id="detail-title"></h2><button id="close">关闭</button></div><div id="detail-body"></div></dialog>
 <noscript>浏览逐题记录需要 JavaScript。</noscript></main><footer>Mind2Act · 轨迹档案</footer>
-<script src="app.js?v=astra63" type="module"></script></body></html>
+<script src="app.js?v=alt19-1217" type="module"></script></body></html>
