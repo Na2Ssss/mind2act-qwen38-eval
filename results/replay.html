@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mind2Act · 轨迹回放</title></head>
+<body><p><a href="./">返回实验结果</a></p>
+<script>
+const key=new URLSearchParams(location.search).get('run');
+if(key){
+  const previous=new URLSearchParams(location.hash.slice(1));
+  const target=new URLSearchParams({run:'validation-log/'+key,view:'agent'});
+  if(previous.has('step')) target.set('step',previous.get('step'));
+  location.replace((key.startsWith('a63/') ? './viewer/#' : 'https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/#')+target);
+}
+</script></body></html>

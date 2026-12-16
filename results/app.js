@@ -1,0 +1,163 @@
+const $ = id => document.getElementById(id);
+const el = (tag, text) => Object.assign(document.createElement(tag), {textContent:text ?? ''});
+const link = (text, url) => Object.assign(el('a', text), {href:url});
+const fmt = x => typeof x === 'number' ? Number(x.toFixed(2)).toString() : '—';
+const nc = x => x ?? '—';
+const levels = {easy:'Easy',medium:'Medium',hard:'Hard'};
+const states = {graded:'已出分',running:'运行中',queued:'排队中',error:'异常',pending:'待运行'};
+const stateScore = r => r?.score != null ? fmt(r.score) : states[r?.status] || r?.status || '待核实';
+const datasets = [
+ ['astra63','6.3 Astra · Harbor','astra63'],
+ ['paired','同布局 RGB / RGB-D','paired'], ['strict','纯 RGB · 禁用 reset','strict'], ['legacy','6 与 6.2 Astra','rgb-verifier-history-180'],
+ ['validation','RGB-D 验证集','rgbd-validation-90'], ['neon','Gemini Neon','gemini-neon'],
+ ['compare','跨布局对照','historical-rgb-rgbd-comparison'], ['pilots','协议试跑','protocol-pilots'],
+ ['official','官方 Gemini 参照','gemini-official']
+];
+const json = async file => {
+ const response = await fetch('./data/'+file+'.json');
+ if (!response.ok) throw Error(response.status);
+ return response.json();
+};
+const names = await json('tasks');
+let active, display, generation=0;
+const tabs = new Map();
+for (const [id,label] of datasets) {
+ const a=link(label,'#'+id); $('studies').append(a); tabs.set(id,a);
+}
+const paired = (rows,axis) => {
+ const cells=new Map();
+ for (const r of rows) {
+  const cell=cells.get(r.cell) ?? {cell:r.cell,task:r.task,group:r.group,level:r.level,variants:{}};
+  cell.variants[r[axis]]=r; cells.set(r.cell,cell);
+ }
+ return [...cells.values()];
+};
+function historyLink(model,r) {
+ return 'https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/#run=task-'+(model==='gpt-6-astra'?'6':'62')+'-'+r.task.toLowerCase()+'-'+r.level+'&from=home';
+}
+const neonUrl = value => { const u = new URL(value); return 'https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/neon'+u.pathname+u.search+u.hash; };
+const motionLink = (mode, cell) => link('下载实际动作序列','https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/motion/'+mode+'/'+cell.toLowerCase().replace('/','-')+'.jsonl.gz');
+const fields = (values) => Object.entries(values).filter(([,v])=>v!=null).map(([k,v])=>k+'　'+v).join('\n');
+function replayLink(key){
+ return link('打开逐步回放',(key.startsWith('a63/') ? './viewer/#' : 'https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/#')+new URLSearchParams({run:'validation-log/'+key,view:'agent'}));
+}
+function block(title,content){const d=el('div');d.append(el('h3',title),el('pre',content));return d}
+function line(title,text){const d=el('div');d.append(el('h3',title),el('p',text));return d}
+function metric(label,value){const d=el('div');d.append(el('strong',value),el('span',label));return d}
+function showPairedScores(summary) {
+ const panel=$('paired-scores');
+ panel.replaceChildren();
+ panel.hidden=!summary;
+ if(!summary)return;
+ const table=el('table'), header=table.createTHead().insertRow();
+ table.setAttribute('aria-label','同布局验证集成绩');
+ for(const label of ['相机','满分任务','Mind','Act','Mind2Act','1∶1∶2 加权总分'])header.append(el('th',label));
+ const body=table.createTBody();
+ for(const [mode,label] of [['rgb','RGB'],['rgbd','RGB-D']]){
+  const scores=summary.by_mode[mode], row=body.insertRow();
+  for(const value of [label,scores.full+' / '+summary.complete_pairs,...['Mind','Act','Mind2Act'].map(g=>fmt(scores.groups[g])),fmt(scores.weighted)])row.append(el('td',value));
+ }
+ panel.append(table);
+}
+function showHarborScores(s) {
+ const panel=$('paired-scores'),table=el('table'),header=table.createTHead().insertRow();
+ table.setAttribute('aria-label','6.3 Astra 各难度得分');
+ for (const name of ['难度','满分任务','Mind','Act','Mind2Act','加权总分'])header.append(el('th',name));
+ const body=table.createTBody();
+ for (const level of ['easy','medium','hard','all']) {
+   const record=level==='all'?s:s.levels[level],row=body.insertRow();
+   row.append(el('th',levels[level]||'全部'));
+   for(const value of [record.full+' / '+record.total,...['Mind','Act','Mind2Act'].map(g=>fmt(record.groups[g])),fmt(record.weighted)])row.append(el('td',value));
+ }
+ panel.replaceChildren(table);panel.hidden=false;
+}
+function draw(id,d){
+ const s=d.summary, standard=(r)=>[fmt(r.score)];
+ const config={rows:d.rows,cols:['得分'],values:standard,metrics:[]};
+ if(id==='astra63'){
+  Object.assign(config,{title:'6.3 Astra · Harbor 验证集',
+   note:'三路 RGB 相机，提供内外参，无深度图，不可重置。每题限时 30 分钟，保留结束时的原生得分。Mind、Act、Mind2Act 按 1∶1∶2 加权。PR4、PR5、PR6 使用 SDK 1.0.6，其余使用 1.0.7。',
+   metrics:[['加权总分',fmt(s.weighted)],['有效回放',s.total+' / 90'],['满分任务',s.full+' / '+s.total],['工具调用',s.counts.calls.toLocaleString('en-US')],['观察图像',s.counts.observations.toLocaleString('en-US')]],
+   cols:['得分','模型请求','执行步骤','仿真时长','录像'],
+   values:r=>[fmt(r.score)+(r.timeout?' · 超时':''),r.requests,r.steps,fmt(r.ticks/120)+' s',r.cameras+' 路']});
+ }else if(id==='paired'){
+  const p=s.paired_mean,stamp=new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Shanghai'}).format(new Date(d.as_of));
+  Object.assign(config,{title:'6.2 Astra · 同布局相机对照',note:'每题固定验证实例与 seed，仅改变相机输入。两组均允许 Agent reset，按最后一次尝试评分，每题墙钟上限 6 小时。配对均分按题目平均，加权总分按 Mind、Act、Mind2Act 的 1∶1∶2 计算。快照时间 '+stamp+'（北京时间）。本次快照中，运行 '+(s.status_counts.running||0)+' 项，排队 '+(s.status_counts.queued||0)+' 项，异常 '+(s.status_counts.error||0)+' 项。',rows:paired(d.rows,'mode'),cols:['RGB','RGB-D','差值'],metrics:[['已出分',s.graded+' / '+s.total],['完整配对',s.complete_pairs+' / 90'],['配对均分 · RGB',fmt(p.rgb)],['配对均分 · RGB-D',fmt(p.rgbd)]],
+  values:r=>{const {rgb,rgbd}=r.variants;return [stateScore(rgb),stateScore(rgbd),rgb.score!=null&&rgbd.score!=null?fmt(rgbd.score-rgb.score):'—']}});
+ }else if(id==='strict'){
+  Object.assign(config,{title:'6.2 Astra · 纯 RGB，禁用 reset',note:'三路 RGB 相机，每次独立会话最多 150 次模型请求。提示组获得腕部多视角测深建议；对照组使用原提示。每行是一局，触及请求上限按协议记 0。',cols:['实验','得分','模型请求'],values:r=>[r.kind+' · '+(r.arm==='control'?'无提示':'腕部提示'),fmt(r.score),r.requests],metrics:[['已判分会话',s.runs],['验证布局',s.cells],['满分会话',s.full]]});
+ }else if(id==='legacy'){
+  Object.assign(config,{title:'6 Astra 与 6.2 Astra · 历史 RGB 回放',note:'每个模型各 90 条轨迹。表中显示 v1.0.9 协议分，详情保留原始成绩、各版复评分和逐步回放。CP06、CP10 的 12 条记录待核实；请求预算触顶的已确认记录按协议计 0。',rows:paired(d.rows,'model'),cols:['6 Astra','6.2 Astra'],metrics:[['原始轨迹',s.original_results],['v1.0.9 有报告分',s.v109_verified],['待核实',s.original_results-s.v109_verified]],values:r=>['gpt-6-astra','gpt-6.2-astra'].map(k=>fmt(r.variants[k].score_v109))});
+ }else if(id==='validation'){
+  Object.assign(config,{title:'6.2 Astra · RGB-D 验证集',note:'90 个验证实例各取一次，Agent 可读取深度及相机内外参。此轮无 reset，每题上限 150 次模型请求，触顶计 0。总分使用 Mind、Act、Mind2Act 的 1∶1∶2 权重。',cols:['协议分','原生分','模型请求'],values:r=>[fmt(r.score),fmt(r.native_score),nc(r.requests)],metrics:[['加权总分',fmt(s.weighted_score)],['满分',s.full_scores+' / 90'],...Object.entries(s.by_difficulty).filter(([k])=>k!=='all').map(([k,v])=>[levels[k],fmt(v.weighted_score)])]});
+ }else if(id==='compare'){
+  Object.assign(config,{title:'6.2 Astra · 历史 RGB 与验证集 RGB-D',note:'两轮同时改变了相机输入和场景布局。84 项双方都有分，实际实例全部不同；分差包含场景变化的影响。同布局实验可在第一个标签查看。',cols:['历史 RGB','验证集 RGB-D','差值'],values:r=>[fmt(r.rgb_score),fmt(r.rgbd_score),fmt(r.delta)],metrics:[['双方有分',s.overall.count+' / 90'],['加权分 · RGB',fmt(s.weighted.rgb)],['加权分 · RGB-D',fmt(s.weighted.rgbd)],['Mind2Act 差值',fmt(s.groups.Mind2Act.delta)]]});
+ }else if(id==='pilots'){
+  Object.assign(config,{title:'接口与 SDK · 协议试跑',note:'逐条保留协议设置、终止原因和有据可查的得分。同一任务可能出现多次。下载文件另列排除的异常尝试及历史动作重放。',cols:['协议','报告分','模型请求'],values:r=>[r.protocol,fmt(r.score),nc(r.requests)],metrics:[['归档试跑',s.archived_attempts],['有报告分',s.reported_scores],['排除的关节 SDK 尝试',s.additional_excluded_joint_sdk_attempts],['另存动作重放',s.historical_action_replays]]});
+ }else if(id==='official'){
+  Object.assign(config,{title:'Gemini 4 Argon · 官方 Agent 榜',note:'独立的官方参照。每个任务难度在 Clean 和 Random 下各有 5 个有效样本。分数与示例视频取自 Mind2Act 官方模型页。',rows:d.rows.map(r=>({...r,level:r.difficulty,cell:r.task+'/'+r.difficulty})),cols:['Clean','Random','均分'],values:r=>['clean','random','mean'].map(k=>fmt(r.metrics[k].score)),metrics:[['官方总分',fmt(s.Overall.mean.score)],['Clean 样本',d.valid.clean],['Random 样本',d.valid.random]]});
+ }else if(id==='neon'){
+  Object.assign(config,{title:'Gemini 4 Neon (High) · 验证集',note:'原实验覆盖 30 个任务、三个难度，每格一例。S1 Easy 发生基础设施异常，原报告按 89 项有效成绩统计。详情可打开对应的原始回放。',rows:d.rows.map(r=>({...r,level:r.difficulty,cell:r.task+'/'+r.difficulty})),cols:['报告分','判定','物理步'],values:r=>[fmt(r.score),r.infraError?'基础设施异常':r.success?'成功':'未完成',nc(r.ticks)],metrics:[['原报告加权分',fmt(d.modelSummary.weighted_score_112)],['有效成绩',d.modelSummary.valid_cells+' / 90'],['任务成功',d.modelSummary.passed_cells],['Mind2Act 均分',fmt(d.modelSummary.category_summary.mind2act.mean_score)]]});
+ }
+ return config;
+}
+let events;
+async function showDetails(r){
+ const target=$('detail-body'),dialog=$('details');
+ target.replaceChildren(); $('detail-title').textContent=(names[r.task]||r.task)+' · '+levels[r.level];
+ if(!dialog.open)dialog.showModal();
+ const token=Symbol();target.renderToken=token;
+ const addEvents=async(key,parent)=>{
+  try{
+   events??=json('tool-events');const data=await events;
+   if(target.renderToken!==token || !data[key])return;
+   const accordion=el('details');accordion.append(el('summary','工具调用时刻（'+data[key].length+'）'),el('pre',data[key].map(([ms,name])=>(ms/1000).toFixed(2)+' s　'+name).join('\n')||'未记录工具调用'));parent.append(accordion);
+  }catch{if(target.renderToken===token)parent.append(el('p','工具时间记录暂时无法读取。'))}
+ };
+ if(active==='astra63'){
+  target.append(block('验证实例',fields({'得分':fmt(r.score),'终止原因':r.timeout?'达到 30 分钟时限':r.termination==='completed'?'任务完成':r.termination==='policy_stop'?'Agent 主动结束':r.termination,'模型请求':r.requests,'工具调用':r.calls,'观察图像':r.observations,'Agent 用时':fmt(r.wall_s/60)+' 分钟','仿真时长':fmt(r.ticks/120)+' 秒','评测 SDK':r.sdk,'实例 ID':r.case_id})),
+   replayLink(r.key),el('br'),link('仿真回放','./viewer/#run=validation-log/'+r.key+'&view=sim'),el('br'),link('下载 Verifier 报告','./reports/'+r.key+'.json'));
+ }else if(active==='paired'){
+  for(const [k,v] of Object.entries(r.variants)){
+   const d=block(k==='rgb'?'RGB':'RGB-D',fields({'状态':states[v.status]||v.status,'协议分':v.score,'模型请求':v.requests,'Reset 次数':v.reset_count,'计分尝试':v.selected_attempt,'终止原因':v.termination,'Verifier 物理步':v.verifier?.ticks,'评分版本':v.verifier?.scoring_version,'验证实例':v.case_id,'Seed':v.seed}));target.append(d);if(v.status==='graded'){d.append(replayLink(k+'/'+r.cell.toLowerCase().replace('/','-')),el('br'));d.append(link('下载 Verifier 报告','./reports/'+k+'/'+r.cell.toLowerCase().replace('/','-')+'.json'));d.append(el('br'),motionLink(k,r.cell));addEvents(k+'/'+r.cell,d);}
+  }
+ }else if(active==='strict'){
+  target.append(block(r.kind,fields({'模型请求':r.requests,'提示':r.arm==='control'?'无提示':'腕部多视角测深','协议分':r.score,'原生分':r.native_score,'结束原因':r.termination,'验证实例':r.case_id,'Seed':r.seed})),replayLink(r.key),el('br'),link('下载 Verifier 报告','./reports/'+r.key+'.json'));
+ }else if(active==='legacy'){
+  for(const [k,v] of Object.entries(r.variants)){const d=block(k==='gpt-6-astra'?'6 Astra':'6.2 Astra',fields({'原始分':fmt(v.score_original),'v1.0.7':fmt(v.score_v107),'v1.0.8':fmt(v.score_v108),'v1.0.9':fmt(v.score_v109),'仿真版本':v.simulation_version,'模型请求':v.requests}));d.append(link('打开逐步回放',historyLink(k,r)));target.append(d)}
+ }else if(active==='validation'){
+  target.append(block('任务记录',fields({'协议分':r.score,'原生分':r.native_score,'模型请求':r.requests,'结束原因':r.termination,'验证实例':r.case_id,'Seed':r.seed})));target.append(replayLink('validation/'+r.cell.toLowerCase().replace('/','-')),el('br'));target.append(link('下载 Verifier 报告','./reports/validation/'+r.cell.toLowerCase().replace('/','-')+'.json'));target.append(el('br'),motionLink('validation',r.cell));addEvents('validation/'+r.cell,target);
+ }else if(active==='official'){
+  target.append(link('官方模型报告',display.source));for(const k of ['clean','random']){const d=line(k==='clean'?'Clean':'Random','有效样本 '+r.metrics[k].valid+' · 均分 '+fmt(r.metrics[k].score));(r.exampleVideos[k]||[]).forEach((v,i)=>{d.append(link('示例 '+(i+1)+'　',v.head))});target.append(d)}
+ }else if(active==='neon'){
+  target.append(block('验证结果',fields({'报告分':fmt(r.score),'结束原因':r.termination,'物理步':r.ticks,'验证实例':r.caseId})),link('打开完整逐步回放',neonUrl(r.replay)),el('br'),link('查看 Verifier 记录',neonUrl(r.evidence)));
+  if(r.videos){
+   const names={head:'头部相机',left_wrist:'左腕相机',right_wrist:'右腕相机'};
+   for(const [view,url] of Object.entries(r.videos)){
+    if(!url)continue; const v=el('video');v.controls=true;v.preload='none';v.playsInline=true;v.style.width='100%';v.src=neonUrl(url);target.append(el('h3',names[view]||view),v);
+   }
+  }
+ }else if(active==='compare'){
+  target.append(block('逐项对照',fields({'RGB':fmt(r.rgb_score),'RGB-D':fmt(r.rgbd_score),'差值':fmt(r.delta),'同一实例':r.same_instance?'是':'否','相同 seed 数值':r.same_seed?'是':'否'})));
+ }else target.append(block('试跑记录',fields({'模型':r.model,'协议':r.protocol,'报告分':fmt(r.score),'原生分':fmt(r.native_score),'结束原因':r.termination,'状态':r.status,'物理步':r.ticks})));
+}
+function filter(){
+ if(!display)return;
+ const term=$('q').value.trim().toLowerCase(), body=$('body');body.replaceChildren();
+ const subset=display.rows.filter(r=>(!$('group').value||r.group===$('group').value)&&(!$('level').value||r.level===$('level').value)&&[r.cell,names[r.task],r.title].join(' ').toLowerCase().includes(term));
+ for(const r of subset){const tr=el('tr'),td=el('td',r.task+' · '+(names[r.task]||r.title||r.task));td.append(el('small',r.group));tr.append(td,el('td',levels[r.level]));for(const v of display.values(r))tr.append(el('td',v));const cell=el('td'),b=el('button','详情');b.type='button';b.className='detail';b.setAttribute('aria-label',r.cell+' 详情');b.onclick=()=>showDetails(r);if(active==='astra63'){const a=replayLink(r.key);a.textContent='逐步回放';a.setAttribute('aria-label',r.cell+' 逐步回放');cell.append(a,' ')}cell.append(b);tr.append(cell);body.append(tr)}
+ $('count').textContent=subset.length+' 条记录';if(!subset.length){const tr=el('tr'),cell=el('td','没有匹配的任务。');cell.colSpan=display.cols.length+3;tr.append(cell);body.append(tr)}
+}
+async function select(){
+ const n=++generation;
+ const [id,,file]=datasets.find(x=>x[0]===location.hash.slice(1))||datasets[0];
+ try{const data=await json(file);if(generation!==n)return;active=id;display=draw(id,data);display.source=data.source;
+ for(const [k,a] of tabs){if(k===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ $('title').textContent=display.title;$('note').textContent=display.note;$('metrics').replaceChildren(...display.metrics.map(([a,b])=>metric(a,b)));$('download').href='./data/'+file+'.json';
+ if(id==='astra63')showHarborScores(data.summary);else showPairedScores(id==='paired'&&data.summary.by_mode?data.summary:null);
+ $('body').closest('table').classList.toggle('harbor-records',id==='astra63');
+ const tr=el('tr');for(const name of ['任务','难度',...display.cols,'记录'])tr.append(el('th',name));$('head').replaceChildren(tr);filter();
+ }catch(e){if(n===generation){display=null;showPairedScores(null);$('title').textContent='实验数据暂时无法读取';$('note').textContent=String(e);$('body').replaceChildren();$('metrics').replaceChildren();$('head').replaceChildren();$('count').textContent=''}}
+}
+for(const id of ['q','group','level'])$(id).addEventListener('input',filter);
+$('close').onclick=()=>$('details').close();$('details').addEventListener('close',()=>{for(const v of $('details').querySelectorAll('video'))v.pause()});window.addEventListener('hashchange',select);select();

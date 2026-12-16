@@ -1,0 +1,2673 @@
+{
+  "model": "Gemini 4 Neon (High)",
+  "slug": "gemini-4-neon-high",
+  "track": "Mind2Act Sandbox · validation",
+  "source": "https://73f69cce.mind2act-neon-high.pages.dev/",
+  "sourceIndex": "https://73f69cce.mind2act-neon-high.pages.dev/data/site-data.json",
+  "sourceGeneratedAt": "2026-11-27 07:49 UTC",
+  "modelSummary": {
+    "slug": "gemini-4-neon-high",
+    "label": "Gemini 4 Neon (High)",
+    "model_id": "gemini-4-neon-high",
+    "total_cells": 90,
+    "valid_cells": 89,
+    "passed_cells": 40,
+    "infra_errors": 1,
+    "mean_score": 46.91,
+    "weighted_score_112": 41.6,
+    "difficulty_summary": {
+      "easy": {
+        "total": 30,
+        "valid": 29,
+        "passed": 16,
+        "mean_score": 57.83
+      },
+      "medium": {
+        "total": 30,
+        "valid": 30,
+        "passed": 14,
+        "mean_score": 48.39
+      },
+      "hard": {
+        "total": 30,
+        "valid": 30,
+        "passed": 10,
+        "mean_score": 34.89
+      }
+    },
+    "category_summary": {
+      "mind": {
+        "total": 30,
+        "valid": 29,
+        "passed": 18,
+        "mean_score": 63.28,
+        "success_rate": 0.6207
+      },
+      "act": {
+        "total": 30,
+        "valid": 30,
+        "passed": 15,
+        "mean_score": 52.88,
+        "success_rate": 0.5
+      },
+      "mind2act": {
+        "total": 30,
+        "valid": 30,
+        "passed": 7,
+        "mean_score": 25.13,
+        "success_rate": 0.2333
+      }
+    }
+  },
+  "tokenSummary": {
+    "runs_with_tokens": 83,
+    "total_requests": 3914,
+    "input_tokens": 16976097,
+    "cache_read_tokens": 359066548,
+    "output_tokens": 5852491,
+    "total_tokens": 381895136,
+    "cache_hit_rate": 0.9549,
+    "by_difficulty": {
+      "easy": {
+        "runs": 27,
+        "requests": 1214,
+        "input_tokens": 4905365,
+        "cache_read_tokens": 110072312,
+        "output_tokens": 1723103,
+        "total_tokens": 116700780
+      },
+      "medium": {
+        "runs": 28,
+        "requests": 1283,
+        "input_tokens": 5596380,
+        "cache_read_tokens": 113871087,
+        "output_tokens": 1964739,
+        "total_tokens": 121432206
+      },
+      "hard": {
+        "runs": 28,
+        "requests": 1417,
+        "input_tokens": 6474352,
+        "cache_read_tokens": 135123149,
+        "output_tokens": 2164649,
+        "total_tokens": 143762150
+      },
+      "total": {
+        "runs": 83,
+        "requests": 3914,
+        "input_tokens": 16976097,
+        "cache_read_tokens": 359066548,
+        "output_tokens": 5852491,
+        "total_tokens": 381895136
+      }
+    }
+  },
+  "weightedDifficulty": {
+    "easy": 56.59166666666667,
+    "medium": 41.84166666666667,
+    "hard": 26.461666666666666
+  },
+  "rows": [
+    {
+      "task": "CP01",
+      "difficulty": "easy",
+      "group": "Mind2Act",
+      "title": "传送带餐盘配餐",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP01-easy-017cfceba478ac70",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 5796,
+      "durationSeconds": 1508.169,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp01-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "CP01",
+      "difficulty": "hard",
+      "group": "Mind2Act",
+      "title": "传送带餐盘配餐",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP01-hard-08f69bb02c5ae060",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 7224,
+      "durationSeconds": 1800.805,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp01-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "CP01",
+      "difficulty": "medium",
+      "group": "Mind2Act",
+      "title": "传送带餐盘配餐",
+      "score": 5.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP01-medium-09bb44134f023a3a",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 6024,
+      "durationSeconds": 1801.104,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp01-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp01-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "CP02",
+      "difficulty": "easy",
+      "group": "Mind2Act",
+      "title": "旋转蛋糕马卡龙摆盘",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP02-easy-0d2ccf0df2ed05fa",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 8680,
+      "durationSeconds": 1795.818,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp02-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "CP02",
+      "difficulty": "hard",
+      "group": "Mind2Act",
+      "title": "旋转蛋糕马卡龙摆盘",
+      "score": 2.3333333333333335,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP02-hard-1164facff9b2121e",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 6864,
+      "durationSeconds": 1801.204,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp02-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "CP02",
+      "difficulty": "medium",
+      "group": "Mind2Act",
+      "title": "旋转蛋糕马卡龙摆盘",
+      "score": 8.333333333333334,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP02-medium-258c567e75a6bea8",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 7428,
+      "durationSeconds": 1801.305,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp02-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp02-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "CP03",
+      "difficulty": "easy",
+      "group": "Mind2Act",
+      "title": "移动卡槽竖放餐盘",
+      "score": 5.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP03-easy-255598ea6fc457ff",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 10336,
+      "durationSeconds": 1801.205,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp03-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "CP03",
+      "difficulty": "hard",
+      "group": "Mind2Act",
+      "title": "移动卡槽竖放餐盘",
+      "score": 1.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP03-hard-1f8a14969fcf1f9d",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 3032,
+      "durationSeconds": 1801.105,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp03-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "CP03",
+      "difficulty": "medium",
+      "group": "Mind2Act",
+      "title": "移动卡槽竖放餐盘",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP03-medium-1538cb36306bf79f",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 4120,
+      "durationSeconds": 1801.304,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp03-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp03-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "CP04",
+      "difficulty": "easy",
+      "group": "Mind2Act",
+      "title": "配方顺序煮锅控温",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP04-easy-0d5a3c891a8c8ed8",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 3972,
+      "durationSeconds": 1801.004,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp04-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "CP04",
+      "difficulty": "hard",
+      "group": "Mind2Act",
+      "title": "配方顺序煮锅控温",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP04-hard-0b9b88e8641221d7",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 6552,
+      "durationSeconds": 1800.703,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp04-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "CP04",
+      "difficulty": "medium",
+      "group": "Mind2Act",
+      "title": "配方顺序煮锅控温",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP04-medium-0b6d5cbb6f9edca4",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 6120,
+      "durationSeconds": 1800.703,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp04-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp04-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "CP05",
+      "difficulty": "easy",
+      "group": "Mind2Act",
+      "title": "琴槌跟奏八键记忆",
+      "score": 15.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "CP05_validation_clean_easy_01",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 7780,
+      "durationSeconds": 1800.704,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp05-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "CP05",
+      "difficulty": "hard",
+      "group": "Mind2Act",
+      "title": "琴槌跟奏八键记忆",
+      "score": 7.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "CP05_validation_clean_hard_01",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 8892,
+      "durationSeconds": 1588.809,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp05-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "CP05",
+      "difficulty": "medium",
+      "group": "Mind2Act",
+      "title": "琴槌跟奏八键记忆",
+      "score": 8.75,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "CP05_validation_clean_medium_01",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 5668,
+      "durationSeconds": 1543.165,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp05-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp05-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "CP06",
+      "difficulty": "easy",
+      "group": "Mind2Act",
+      "title": "蔬果天平砝码配平",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "CP06_validation_clean_easy_01",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 4952,
+      "durationSeconds": 910.061,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp06-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-easy/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "CP06",
+      "difficulty": "hard",
+      "group": "Mind2Act",
+      "title": "蔬果天平砝码配平",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "CP06_validation_clean_hard_01",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 8380,
+      "durationSeconds": 1801.004,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp06-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-hard/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "CP06",
+      "difficulty": "medium",
+      "group": "Mind2Act",
+      "title": "蔬果天平砝码配平",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "CP06_validation_clean_medium_01",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 0,
+      "durationSeconds": 26.156,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp06-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-medium/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-medium/verifier.json",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp06-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "CP07",
+      "difficulty": "easy",
+      "group": "Mind2Act",
+      "title": "跨沟搭桥通车",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "CP07_validation_clean_easy_01",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 8040,
+      "durationSeconds": 1611.314,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp07-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "CP07",
+      "difficulty": "hard",
+      "group": "Mind2Act",
+      "title": "跨沟搭桥通车",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "CP07_validation_clean_hard_01",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 1248,
+      "durationSeconds": 1801.004,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp07-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "CP07",
+      "difficulty": "medium",
+      "group": "Mind2Act",
+      "title": "跨沟搭桥通车",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "CP07_validation_clean_medium_01",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 600,
+      "durationSeconds": 1801.205,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp07-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp07-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "CP08",
+      "difficulty": "easy",
+      "group": "Mind2Act",
+      "title": "记忆正视图搭积木",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "CP08_validation_clean_easy_01",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 3948,
+      "durationSeconds": 874.616,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp08-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-easy/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "CP08",
+      "difficulty": "hard",
+      "group": "Mind2Act",
+      "title": "记忆正视图搭积木",
+      "score": 1.4,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "CP08_validation_clean_hard_01",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 14408,
+      "durationSeconds": 1800.806,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp08-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-hard/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "CP08",
+      "difficulty": "medium",
+      "group": "Mind2Act",
+      "title": "记忆正视图搭积木",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "CP08_validation_clean_medium_01",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 4620,
+      "durationSeconds": 1186.538,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp08-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-medium/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp08-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "CP09",
+      "difficulty": "easy",
+      "group": "Mind2Act",
+      "title": "白板记忆擦改重绘",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP09-easy-1d46c05a31daf0f4",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 8932,
+      "durationSeconds": 1801.104,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp09-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-easy/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "CP09",
+      "difficulty": "hard",
+      "group": "Mind2Act",
+      "title": "白板记忆擦改重绘",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP09-hard-26ccd01cca745805",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 9328,
+      "durationSeconds": 1801.004,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp09-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-hard/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "CP09",
+      "difficulty": "medium",
+      "group": "Mind2Act",
+      "title": "白板记忆擦改重绘",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP09-medium-2110e5a0efd03be4",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 9208,
+      "durationSeconds": 1800.603,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp09-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-medium/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp09-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "CP10",
+      "difficulty": "easy",
+      "group": "Mind2Act",
+      "title": "发射器双色球挡板分拣",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP10-easy-0058b2d174f78dff",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 7008,
+      "durationSeconds": 1620.644,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp10-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "CP10",
+      "difficulty": "hard",
+      "group": "Mind2Act",
+      "title": "发射器双色球挡板分拣",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP10-hard-3b94abeec76746c3",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 9196,
+      "durationSeconds": 1805.073,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp10-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "CP10",
+      "difficulty": "medium",
+      "group": "Mind2Act",
+      "title": "发射器双色球挡板分拣",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-CP10-medium-0359b66b336cdd9f",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 8156,
+      "durationSeconds": 1524.254,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fcp10-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/cp10-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "DR1",
+      "difficulty": "easy",
+      "group": "Act",
+      "title": "传送带包裹分拣",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-DR1-easy-compose-08006f70ccd783b3",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 2808,
+      "durationSeconds": 703.526,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fdr1-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-easy/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "DR1",
+      "difficulty": "hard",
+      "group": "Act",
+      "title": "传送带包裹分拣",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-DR1-hard-compose-10614c900b8d5768",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 7164,
+      "durationSeconds": 1357.658,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fdr1-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-hard/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "DR1",
+      "difficulty": "medium",
+      "group": "Act",
+      "title": "传送带包裹分拣",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-DR1-medium-compose-0a43c5ac72faf790",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 2852,
+      "durationSeconds": 924.606,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fdr1-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-medium/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr1-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "DR2",
+      "difficulty": "easy",
+      "group": "Act",
+      "title": "限时亮灯按钮响应",
+      "score": 27.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_DR2_easy_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 2456,
+      "durationSeconds": 785.043,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fdr2-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-easy/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "DR2",
+      "difficulty": "hard",
+      "group": "Act",
+      "title": "限时亮灯按钮响应",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_DR2_hard_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 1832,
+      "durationSeconds": 826.967,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fdr2-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-hard/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "DR2",
+      "difficulty": "medium",
+      "group": "Act",
+      "title": "限时亮灯按钮响应",
+      "score": 22.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_DR2_medium_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 2016,
+      "durationSeconds": 1027.268,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fdr2-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-medium/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr2-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "DR3",
+      "difficulty": "easy",
+      "group": "Act",
+      "title": "穿越移动闸门放橡皮",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_DR3_easy_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-dr3-scoring-a3-candidate-both-corridors-before-close-v1",
+      "ticks": 4060,
+      "durationSeconds": 744.546,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fdr3-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "DR3",
+      "difficulty": "hard",
+      "group": "Act",
+      "title": "穿越移动闸门放橡皮",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_DR3_hard_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-dr3-scoring-a3-candidate-both-corridors-before-close-v1",
+      "ticks": 0,
+      "durationSeconds": 24.354,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fdr3-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-hard/verifier.json",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "DR3",
+      "difficulty": "medium",
+      "group": "Act",
+      "title": "穿越移动闸门放橡皮",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_DR3_medium_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-dr3-scoring-a3-candidate-both-corridors-before-close-v1",
+      "ticks": 3864,
+      "durationSeconds": 727.981,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fdr3-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr3-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "DR4",
+      "difficulty": "easy",
+      "group": "Act",
+      "title": "双球托盘平稳搬运",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_DR4_easy_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 5396,
+      "durationSeconds": 1696.371,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fdr4-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "DR4",
+      "difficulty": "hard",
+      "group": "Act",
+      "title": "双球托盘平稳搬运",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_DR4_hard_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 5316,
+      "durationSeconds": 1711.395,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fdr4-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "DR4",
+      "difficulty": "medium",
+      "group": "Act",
+      "title": "双球托盘平稳搬运",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_DR4_medium_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 5844,
+      "durationSeconds": 1701.671,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fdr4-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/dr4-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "E1",
+      "difficulty": "easy",
+      "group": "Mind",
+      "title": "批次重复物品记忆提交",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-E1-easy-0bd1ec65f8cc17a7",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 0,
+      "durationSeconds": 27.321,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fe1-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-easy/verifier.json",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "E1",
+      "difficulty": "hard",
+      "group": "Mind",
+      "title": "批次重复物品记忆提交",
+      "score": 12.5,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-E1-hard-050ae6d5f54c473c",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 16404,
+      "durationSeconds": 1800.604,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fe1-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "E1",
+      "difficulty": "medium",
+      "group": "Mind",
+      "title": "批次重复物品记忆提交",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-E1-medium-1009f9095e873caf",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 0,
+      "durationSeconds": 23.85,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fe1-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-medium/verifier.json",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e1-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "E2",
+      "difficulty": "easy",
+      "group": "Mind",
+      "title": "视觉映射解码按键计算",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-E2-easy-00d8ac3b74a17ddb",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 1556,
+      "durationSeconds": 404.762,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fe2-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "E2",
+      "difficulty": "hard",
+      "group": "Mind",
+      "title": "视觉映射解码按键计算",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-E2-hard-0434e72f732a71a5",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 2600,
+      "durationSeconds": 528.82,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fe2-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "E2",
+      "difficulty": "medium",
+      "group": "Mind",
+      "title": "视觉映射解码按键计算",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-E2-medium-16958c309c7d5fea",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 2100,
+      "durationSeconds": 494.566,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fe2-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/e2-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "F1",
+      "difficulty": "easy",
+      "group": "Mind",
+      "title": "双键探明滑块最短路径",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-F1-easy-a3e26fdcd00b0bc8",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 1564,
+      "durationSeconds": 292.037,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Ff1-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "F1",
+      "difficulty": "hard",
+      "group": "Mind",
+      "title": "双键探明滑块最短路径",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-F1-hard-2353e9093876da4d",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 3608,
+      "durationSeconds": 512.828,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Ff1-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "F1",
+      "difficulty": "medium",
+      "group": "Mind",
+      "title": "双键探明滑块最短路径",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-F1-medium-13885574cd14232c",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 2592,
+      "durationSeconds": 588.794,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Ff1-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f1-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "F2",
+      "difficulty": "easy",
+      "group": "Mind",
+      "title": "隐式排列猜码推理",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-F2-composition-easy-079cfc1120a625d9",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 4888,
+      "durationSeconds": 694.961,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Ff2-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "F2",
+      "difficulty": "hard",
+      "group": "Mind",
+      "title": "隐式排列猜码推理",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-F2-hard-129762c6702166fd",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 18836,
+      "durationSeconds": 1555.994,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Ff2-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "F2",
+      "difficulty": "medium",
+      "group": "Mind",
+      "title": "隐式排列猜码推理",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-F2-composition-medium-08e718d9027f581f",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 7104,
+      "durationSeconds": 1059.85,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Ff2-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/f2-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "M1",
+      "difficulty": "easy",
+      "group": "Mind",
+      "title": "换位追踪与站点搬运",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-M1-easy-09e055f5d255c521",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-m1-scoring-20261118-lift-rearm-v1",
+      "ticks": 7776,
+      "durationSeconds": 1373.981,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fm1-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "M1",
+      "difficulty": "hard",
+      "group": "Mind",
+      "title": "换位追踪与站点搬运",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-M1-hard-37b484d02408da28",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-m1-scoring-20261118-lift-rearm-v1",
+      "ticks": 9640,
+      "durationSeconds": 1800.704,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fm1-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "M1",
+      "difficulty": "medium",
+      "group": "Mind",
+      "title": "换位追踪与站点搬运",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-M1-medium-377681f6b2714381",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-m1-scoring-20261118-lift-rearm-v1",
+      "ticks": 10216,
+      "durationSeconds": 1538.087,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fm1-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m1-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "M2",
+      "difficulty": "easy",
+      "group": "Mind",
+      "title": "翻牌记忆配对",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-M2-easy-083ca90b2fa6c23e",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 4500,
+      "durationSeconds": 485.38,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fm2-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "M2",
+      "difficulty": "hard",
+      "group": "Mind",
+      "title": "翻牌记忆配对",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-M2-hard-0c8c77894a864fd1",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 16800,
+      "durationSeconds": 1060.895,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fm2-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "M2",
+      "difficulty": "medium",
+      "group": "Mind",
+      "title": "翻牌记忆配对",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-M2-medium-1b9313ab860a2c1d",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 4324,
+      "durationSeconds": 444.855,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fm2-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/m2-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "P1",
+      "difficulty": "easy",
+      "group": "Mind",
+      "title": "订单记忆食材装盒",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-P1-easy-0a21fe4b2c03252f",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 5040,
+      "durationSeconds": 816.697,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fp1-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "P1",
+      "difficulty": "hard",
+      "group": "Mind",
+      "title": "订单记忆食材装盒",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-P1-hard-2188e372dfb9a397",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 9564,
+      "durationSeconds": 1144.593,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fp1-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "P1",
+      "difficulty": "medium",
+      "group": "Mind",
+      "title": "订单记忆食材装盒",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-P1-medium-15617b09b25feb90",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 6348,
+      "durationSeconds": 964.327,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fp1-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p1-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "P2",
+      "difficulty": "easy",
+      "group": "Mind",
+      "title": "蒸笼点心拆叠复原",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-P2-easy-0e15c9f87f40067a",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 0,
+      "durationSeconds": 14.937,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fp2-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-easy/verifier.json",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "P2",
+      "difficulty": "hard",
+      "group": "Mind",
+      "title": "蒸笼点心拆叠复原",
+      "score": 15.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-P2-hard-311cc3b27593e275",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 11248,
+      "durationSeconds": 1800.704,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fp2-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "P2",
+      "difficulty": "medium",
+      "group": "Mind",
+      "title": "蒸笼点心拆叠复原",
+      "score": 7.5,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-P2-medium-0968fa6798a453c3",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 10564,
+      "durationSeconds": 1800.904,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fp2-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/p2-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "PR1",
+      "difficulty": "easy",
+      "group": "Act",
+      "title": "滑变电阻精密调阻",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "PR1_easy_validation_clean_000",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 792,
+      "durationSeconds": 476.662,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr1-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "PR1",
+      "difficulty": "hard",
+      "group": "Act",
+      "title": "滑变电阻精密调阻",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "PR1_hard_validation_clean_000",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 1272,
+      "durationSeconds": 927.116,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr1-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "PR1",
+      "difficulty": "medium",
+      "group": "Act",
+      "title": "滑变电阻精密调阻",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "PR1_medium_validation_clean_000",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 852,
+      "durationSeconds": 597.238,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr1-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr1-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "PR2",
+      "difficulty": "easy",
+      "group": "Act",
+      "title": "旋钮精密调压",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "PR2_easy_validation_clean_000",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 1140,
+      "durationSeconds": 991.547,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr2-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "PR2",
+      "difficulty": "hard",
+      "group": "Act",
+      "title": "旋钮精密调压",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "PR2_hard_validation_clean_000",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 928,
+      "durationSeconds": 970.301,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr2-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "PR2",
+      "difficulty": "medium",
+      "group": "Act",
+      "title": "旋钮精密调压",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "PR2_medium_validation_clean_000",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 1164,
+      "durationSeconds": 756.125,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr2-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr2-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "PR3",
+      "difficulty": "easy",
+      "group": "Act",
+      "title": "马克笔沿路径描线",
+      "score": 30.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_PR3_easy_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 2428,
+      "durationSeconds": 1285.138,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr3-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "PR3",
+      "difficulty": "hard",
+      "group": "Act",
+      "title": "马克笔沿路径描线",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-PR3-hard-compose-0edebe626f5815a0",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 0,
+      "durationSeconds": 18.642,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr3-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-hard/verifier.json",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "PR3",
+      "difficulty": "medium",
+      "group": "Act",
+      "title": "马克笔沿路径描线",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_PR3_medium_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 1948,
+      "durationSeconds": 1127.878,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr3-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr3-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "PR4",
+      "difficulty": "easy",
+      "group": "Act",
+      "title": "方巾沿中线平折",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_PR4_easy_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 1444,
+      "durationSeconds": 1800.905,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr4-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "PR4",
+      "difficulty": "hard",
+      "group": "Act",
+      "title": "方巾沿中线平折",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_PR4_hard_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 1356,
+      "durationSeconds": 1801.204,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr4-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "PR4",
+      "difficulty": "medium",
+      "group": "Act",
+      "title": "方巾沿中线平折",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_PR4_medium_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 1396,
+      "durationSeconds": 1800.803,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr4-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr4-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "PR5",
+      "difficulty": "easy",
+      "group": "Act",
+      "title": "印章定向精准盖印",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_PR5_easy_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 8540,
+      "durationSeconds": 1794.373,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr5-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-easy/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "PR5",
+      "difficulty": "hard",
+      "group": "Act",
+      "title": "印章定向精准盖印",
+      "score": 7.5,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_PR5_hard_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 5288,
+      "durationSeconds": 1801.204,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr5-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-hard/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "PR5",
+      "difficulty": "medium",
+      "group": "Act",
+      "title": "印章定向精准盖印",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_PR5_medium_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 3256,
+      "durationSeconds": 864.535,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr5-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-medium/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr5-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "PR6",
+      "difficulty": "easy",
+      "group": "Act",
+      "title": "曲线排骨牌敲铃",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-PR6-easy-compose-268becbe577da6a0",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-pr6-scoring-20261118-stable-setup-authorized-push-v1",
+      "ticks": 6936,
+      "durationSeconds": 912.632,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr6-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-easy/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "PR6",
+      "difficulty": "hard",
+      "group": "Act",
+      "title": "曲线排骨牌敲铃",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_PR6_hard_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-pr6-scoring-20261118-stable-setup-authorized-push-v1",
+      "ticks": 11748,
+      "durationSeconds": 1801.305,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr6-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-hard/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "PR6",
+      "difficulty": "medium",
+      "group": "Act",
+      "title": "曲线排骨牌敲铃",
+      "score": 0.0,
+      "success": false,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL_PR6_medium_001",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-pr6-scoring-20261118-stable-setup-authorized-push-v1",
+      "ticks": 14504,
+      "durationSeconds": 1534.61,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fpr6-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-medium/head.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/pr6-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "S1",
+      "difficulty": "easy",
+      "group": "Mind",
+      "title": "转盘旋转记忆归位",
+      "score": null,
+      "success": false,
+      "infraError": true,
+      "error": "ValueError: simulator did not finish cleanly: ValueError: S1 requires four unique task block identities",
+      "caseId": null,
+      "termination": null,
+      "scoringVersion": null,
+      "ticks": null,
+      "durationSeconds": 28.357,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fs1-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-easy/verifier.json",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "S1",
+      "difficulty": "hard",
+      "group": "Mind",
+      "title": "转盘旋转记忆归位",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-S1-hard-088163d046d05619",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 8040,
+      "durationSeconds": 996.366,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fs1-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "S1",
+      "difficulty": "medium",
+      "group": "Mind",
+      "title": "转盘旋转记忆归位",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-S1-medium-075183c3803d7d82",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 6836,
+      "durationSeconds": 1073.213,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fs1-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s1-medium/run-meta.json"
+      }
+    },
+    {
+      "task": "S2",
+      "difficulty": "easy",
+      "group": "Mind",
+      "title": "记忆禁区方向键寻路",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-S2-easy-02ce7f6eacca295d",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 2088,
+      "durationSeconds": 391.965,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fs2-easy&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-easy/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-easy/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-easy/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-easy/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-easy/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-easy/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-easy/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-easy/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-easy/run-meta.json"
+      }
+    },
+    {
+      "task": "S2",
+      "difficulty": "hard",
+      "group": "Mind",
+      "title": "记忆禁区方向键寻路",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-S2-hard-21d54a2367ccf531",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 3804,
+      "durationSeconds": 424.879,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fs2-hard&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-hard/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-hard/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-hard/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-hard/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-hard/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-hard/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-hard/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-hard/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-hard/run-meta.json"
+      }
+    },
+    {
+      "task": "S2",
+      "difficulty": "medium",
+      "group": "Mind",
+      "title": "记忆禁区方向键寻路",
+      "score": 100.0,
+      "success": true,
+      "infraError": false,
+      "error": null,
+      "caseId": "VAL-S2-medium-106fae2fbabbb4e9",
+      "termination": "policy_stop",
+      "scoringVersion": "mind2act-final-scoring-20261105",
+      "ticks": 2624,
+      "durationSeconds": 366.07,
+      "replay": "https://73f69cce.mind2act-neon-high.pages.dev/#run=gemini-4-neon-high%2Fs2-medium&view=sim",
+      "evidence": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-medium/verifier.json",
+      "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-medium/trajectory.json",
+      "videos": {
+        "head": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-medium/head.mp4",
+        "left_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-medium/left_wrist.mp4",
+        "right_wrist": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-medium/right_wrist.mp4"
+      },
+      "downloads": {
+        "trajectory": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-medium/trajectory.json",
+        "verifier": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-medium/verifier.json",
+        "actions": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-medium/actions.jsonl",
+        "run_meta": "https://73f69cce.mind2act-neon-high.pages.dev/runs/gemini-4-neon-high/s2-medium/run-meta.json"
+      }
+    }
+  ]
+}
