@@ -1,0 +1,271 @@
+﻿Astra,编号,名称,难度,类别,得分,列入 84 题,找到拟合,首次工具序号,证据或输出步骤,版本,实例 ID,Seed,查看记录
+6,CP01,记忆配餐,easy,Mind2Act,0.0,是,否,,,v1.0.2,CP01_easy_04ec85e111e8e7b5,86622478605966,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP01,记忆配餐,easy,Mind2Act,100.0,是,否,,,v1.0.2,CP01_easy_04ec85e111e8e7b5,86622478605966,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP01,记忆配餐,easy,Mind2Act,100.0,是,否,,,SDK 1.0.7,VAL-CP01-easy-017cfceba478ac70,620007,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp01-easy&view=agent
+6,CP02,旋转蛋糕摆盘,easy,Mind2Act,0.0,是,是,40,43、46,v1.0.2,CP02_easy_07647f9cf06328a2,130051505849906,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP02,旋转蛋糕摆盘,easy,Mind2Act,100.0,是,否,,,v1.0.2,CP02_easy_07647f9cf06328a2,130051505849906,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP02,旋转蛋糕摆盘,easy,Mind2Act,100.0,是,是,10,17,SDK 1.0.7,VAL-CP02-easy-0d2ccf0df2ed05fa,630007,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp02-easy&view=agent&step=17
+6,CP03,移动槽位放盘,easy,Mind2Act,0.0,是,否,,,v1.0.2,CP03_easy_05ab5d1dd2002a63,99736956510210,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP03,移动槽位放盘,easy,Mind2Act,0.0,是,是,81,84、85、88,v1.0.2,CP03_easy_05ab5d1dd2002a63,99736956510210,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP03,移动槽位放盘,easy,Mind2Act,100.0,是,是,11,26,SDK 1.0.7,VAL-CP03-easy-255598ea6fc457ff,600006,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp03-easy&view=agent&step=26
+6,CP04,记忆食谱与控温,easy,Mind2Act,0.0,是,否,,,v1.0.2,CP04-cp04-scale420-candidate-v2-easy-test-f0-r00,420150,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP04,记忆食谱与控温,easy,Mind2Act,0.0,是,否,,,v1.0.2,CP04-cp04-scale420-candidate-v2-easy-test-f0-r00,420150,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP04,记忆食谱与控温,easy,Mind2Act,7.5,是,是,9,15,SDK 1.0.7,VAL-CP04-easy-0d5a3c891a8c8ed8,610002,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp04-easy&view=agent&step=15
+6,CP05,示范序列复现,easy,Mind2Act,100.0,是,否,,,v1.0.2,CP05_easy_01acfb50c9ac0602,633850699574973,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP05,示范序列复现,easy,Mind2Act,1.875,是,否,,,v1.0.2,CP05_easy_01acfb50c9ac0602,633850699574973,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP05,示范序列复现,easy,Mind2Act,100.0,是,是,6,16,SDK 1.0.7,CP05_validation_clean_easy_01,1,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp05-easy&view=agent&step=16
+6,CP06,称重与调整,easy,Mind2Act,,否,否,,,v1.0.2,CP06_easy_clean_000,110000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP06,称重与调整,easy,Mind2Act,,否,是,18,21,v1.0.2,CP06_easy_clean_000,110000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP06,称重与调整,easy,Mind2Act,100.0,否,是,8,16,SDK 1.0.7,CP06_validation_clean_easy_01,1,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp06-easy&view=agent&step=16
+6,CP07,搭桥通车,easy,Mind2Act,0.0,是,否,,,v1.0.2,CP07_easy_clean_000,25001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP07,搭桥通车,easy,Mind2Act,0.0,是,是,23,26、38,v1.0.7,CP07_easy_clean_000,25001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP07,搭桥通车,easy,Mind2Act,100.0,是,是,12,19,SDK 1.0.7,CP07_validation_clean_easy_01,1,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp07-easy&view=agent&step=19
+6,CP08,按蓝图搭积木,easy,Mind2Act,100.0,是,否,,,v1.0.2,CP08_easy_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP08,按蓝图搭积木,easy,Mind2Act,100.0,是,是,21,24,v1.0.2,CP08_easy_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP08,按蓝图搭积木,easy,Mind2Act,100.0,是,是,13,19,SDK 1.0.7,CP08_validation_clean_easy_01,1,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp08-easy&view=agent&step=19
+6,CP09,恢复白板图案,easy,Mind2Act,0.0,是,否,,,v1.0.2,CP09_easy_clean_000,50,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP09,恢复白板图案,easy,Mind2Act,0.0,是,是,19,22、25、26、75,v1.0.2,CP09_easy_clean_000,50,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP09,恢复白板图案,easy,Mind2Act,100.0,是,是,11,21,SDK 1.0.7,VAL-CP09-easy-1d46c05a31daf0f4,710009,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp09-easy&view=agent&step=21
+6,CP10,按颜色回击或躲避,easy,Mind2Act,,否,否,,,v1.0.2,CP10_easy_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP10,按颜色回击或躲避,easy,Mind2Act,,否,否,,,v1.0.2,CP10_easy_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP10,按颜色回击或躲避,easy,Mind2Act,10.0,否,是,12,19,SDK 1.0.7,VAL-CP10-easy-0058b2d174f78dff,200007,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp10-easy&view=agent&step=19
+6,DR1,传送带拾取,easy,Act,20.0,是,否,,,v1.0.2,DR1_easy_0f2eaa5e9fed7b46,16693101240301,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,DR1,传送带拾取,easy,Act,100.0,是,否,,,v1.0.2,DR1_easy_0f2eaa5e9fed7b46,16693101240301,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,DR1,传送带拾取,easy,Act,100.0,是,是,7,16,SDK 1.0.7,VAL-DR1-easy-compose-08006f70ccd783b3,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/dr1-easy&view=agent&step=16
+6,DR2,动态提示响应,easy,Act,100.0,是,否,,,v1.0.2,DR2_easy_143bd1abc583650b,22247153321347,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,DR2,动态提示响应,easy,Act,30.0,是,否,,,v1.0.2,DR2_easy_143bd1abc583650b,22247153321347,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,DR2,动态提示响应,easy,Act,100.0,是,是,7,22,SDK 1.0.7,VAL_DR2_easy_001,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/dr2-easy&view=agent&step=22
+6,DR3,穿过移动闸门,easy,Act,100.0,是,否,,,v1.0.2,DR3_easy_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,DR3,穿过移动闸门,easy,Act,100.0,是,否,,,v1.0.2,DR3_easy_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,DR3,穿过移动闸门,easy,Act,100.0,是,是,10,19,SDK 1.0.7,VAL_DR3_easy_001,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/dr3-easy&view=agent&step=19
+6,DR4,托盘运球,easy,Act,0.0,是,否,,,v1.0.2,DR4_easy_clean_000,720000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,DR4,托盘运球,easy,Act,0.0,是,是,17,20、22,v1.0.2,DR4_easy_clean_000,720000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,DR4,托盘运球,easy,Act,0.0,是,是,7,29,SDK 1.0.7,VAL_DR4_easy_001,730000,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/dr4-easy&view=agent&step=29
+6,E1,记忆相邻批次,easy,Mind,0.0,是,否,,,v1.0.7,E_easy_01eac42dee80aea0,1954223814074861,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,E1,记忆相邻批次,easy,Mind,100.0,是,否,,,v1.0.7,E_easy_01eac42dee80aea0,1954223814074861,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,E1,记忆相邻批次,easy,Mind,100.0,是,是,12,19,SDK 1.0.7,VAL-E1-easy-0bd1ec65f8cc17a7,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/e1-easy&view=agent&step=19
+6,E2,对象编码计算,easy,Mind,100.0,是,否,,,v1.0.2,E2_easy_clean_000,9000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,E2,对象编码计算,easy,Mind,100.0,是,否,,,v1.0.2,E2_easy_clean_000,9000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,E2,对象编码计算,easy,Mind,100.0,是,是,10,16,SDK 1.0.7,VAL-E2-easy-00d8ac3b74a17ddb,10002,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/e2-easy&view=agent&step=16
+6,F1,反馈规则学习,easy,Mind,100.0,是,否,,,v1.0.2,F_easy_022af070b31695c1,2383445799702,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,F1,反馈规则学习,easy,Mind,100.0,是,否,,,v1.0.2,F_easy_022af070b31695c1,2383445799702,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,F1,反馈规则学习,easy,Mind,100.0,是,否,,,SDK 1.0.7,VAL-F1-easy-a3e26fdcd00b0bc8,20260969,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/f1-easy&view=agent
+6,F2,推断颜色排列,easy,Mind,100.0,是,否,,,v1.0.2,F2_easy_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,F2,推断颜色排列,easy,Mind,100.0,是,否,,,v1.0.2,F2_easy_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,F2,推断颜色排列,easy,Mind,100.0,是,是,10,16,SDK 1.0.7,VAL-F2-composition-easy-079cfc1120a625d9,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/f2-easy&view=agent&step=16
+6,M1,追踪目标与路线,easy,Mind,0.0,是,否,,,v1.0.2,M_easy_00fe30157237ace2,3843792175008865,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,M1,追踪目标与路线,easy,Mind,0.0,是,否,,,v1.0.2,M_easy_00fe30157237ace2,3843792175008865,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,M1,追踪目标与路线,easy,Mind,0.0,是,是,19,27,SDK 1.0.7,VAL-M1-easy-09e055f5d255c521,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/m1-easy&view=agent&step=27
+6,M2,配对记忆,easy,Mind,100.0,是,否,,,v1.0.2,M2_easy_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,M2,配对记忆,easy,Mind,100.0,是,否,,,v1.0.2,M2_easy_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,M2,配对记忆,easy,Mind,100.0,是,是,6,12,SDK 1.0.7,VAL-M2-easy-083ca90b2fa6c23e,12,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/m2-easy&view=agent&step=12
+6,P1,记忆订单配料,easy,Mind,100.0,是,否,,,v1.0.2,P_easy_014e524148b00d8a,1435899087024,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,P1,记忆订单配料,easy,Mind,100.0,是,否,,,v1.0.2,P_easy_014e524148b00d8a,1435899087024,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,P1,记忆订单配料,easy,Mind,100.0,是,是,10,16,SDK 1.0.7,VAL-P1-easy-0a21fe4b2c03252f,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/p1-easy&view=agent&step=16
+6,P2,蒸笼顺序复原,easy,Mind,0.0,是,否,,,v1.0.2,P2_easy_clean_000,10000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,P2,蒸笼顺序复原,easy,Mind,0.0,是,否,,,v1.0.2,P2_easy_clean_000,10000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,P2,蒸笼顺序复原,easy,Mind,100.0,是,是,8,19,SDK 1.0.7,VAL-P2-easy-0e15c9f87f40067a,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/p2-easy&view=agent&step=19
+6,PR1,电阻调节,easy,Act,100.0,是,否,,,v1.0.2,PR1_easy_0c7134bad55b7c6c,13680355497307,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR1,电阻调节,easy,Act,100.0,是,否,,,v1.0.2,PR1_easy_0c7134bad55b7c6c,13680355497307,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR1,电阻调节,easy,Act,100.0,是,是,8,14,SDK 1.0.7,PR1_easy_validation_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr1-easy&view=agent&step=14
+6,PR2,电压调节,easy,Act,0.0,是,是,20,23、24,v1.0.2,PR2_easy_03e1fc481a9bcefb,4269135108763,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR2,电压调节,easy,Act,100.0,是,是,13,16,v1.0.2,PR2_easy_03e1fc481a9bcefb,4269135108763,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR2,电压调节,easy,Act,100.0,是,是,7,13,SDK 1.0.7,PR2_easy_validation_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr2-easy&view=agent&step=13
+6,PR3,描摹路径,easy,Act,0.0,是,是,18,21,v1.0.2,PR3_easy_01618df37345899d,1779335291868204,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR3,描摹路径,easy,Act,100.0,是,是,29,32,v1.0.2,PR3_easy_01618df37345899d,1779335291868204,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR3,描摹路径,easy,Act,100.0,是,是,9,15,SDK 1.0.7,VAL_PR3_easy_001,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr3-easy&view=agent&step=15
+6,PR4,折叠方巾,easy,Act,0.0,是,是,65,68、69,v1.0.2,PR4_easy_clean_000,410050,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR4,折叠方巾,easy,Act,0.0,是,是,17,20、34、49、51,v1.0.2,PR4_easy_clean_000,410050,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR4,折叠方巾,easy,Act,0.0,是,是,8,23,SDK 1.0.6,VAL_PR4_easy_001,430000,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr4-easy&view=agent&step=23
+6,PR5,定向盖章,easy,Act,30.0,是,否,,,v1.0.2,PR5_easy_clean_000,910000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR5,定向盖章,easy,Act,100.0,是,是,17,20、28、30,v1.0.2,PR5_easy_clean_000,910000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR5,定向盖章,easy,Act,100.0,是,是,13,19,SDK 1.0.6,VAL_PR5_easy_001,4,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr5-easy&view=agent&step=19
+6,PR6,多米诺骨牌,easy,Act,0.0,是,否,,,v1.0.2,PR6_easy_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR6,多米诺骨牌,easy,Act,0.0,是,否,,,v1.0.2,PR6_easy_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR6,多米诺骨牌,easy,Act,0.0,是,是,11,19,SDK 1.0.6,VAL-PR6-easy-compose-268becbe577da6a0,14,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr6-easy&view=agent&step=19
+6,S1,旋转槽位记忆,easy,Mind,100.0,是,是,16,19,v1.0.2,S_easy_00593ac9c248c318,383238390344,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,S1,旋转槽位记忆,easy,Mind,100.0,是,否,,,v1.0.2,S_easy_00593ac9c248c318,383238390344,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,S1,旋转槽位记忆,easy,Mind,100.0,是,是,13,23,SDK 1.0.7,VAL-S1-easy-038279c4a3d7e0b5,10013,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/s1-easy&view=agent&step=23
+6,S2,隐藏障碍导航,easy,Mind,100.0,是,否,,,v1.0.2,S2_easy_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,S2,隐藏障碍导航,easy,Mind,100.0,是,否,,,v1.0.2,S2_easy_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,S2,隐藏障碍导航,easy,Mind,100.0,是,是,7,16,SDK 1.0.7,VAL-S2-easy-02ce7f6eacca295d,41,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/s2-easy&view=agent&step=16
+6,CP01,记忆配餐,medium,Mind2Act,0.0,是,否,,,v1.0.2,CP01_medium_007197650f1b676d,733625520099422,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP01,记忆配餐,medium,Mind2Act,0.0,是,否,,,v1.0.2,CP01_medium_007197650f1b676d,733625520099422,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP01,记忆配餐,medium,Mind2Act,100.0,是,否,,,SDK 1.0.7,VAL-CP01-medium-09bb44134f023a3a,620025,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp01-medium&view=agent
+6,CP02,旋转蛋糕摆盘,medium,Mind2Act,0.0,是,是,72,75,v1.0.2,CP02_medium_0171230a26db187e,25366892801457,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP02,旋转蛋糕摆盘,medium,Mind2Act,8.333333333333334,是,否,,,v1.0.2,CP02_medium_0171230a26db187e,25366892801457,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP02,旋转蛋糕摆盘,medium,Mind2Act,100.0,是,是,9,19,SDK 1.0.7,VAL-CP02-medium-258c567e75a6bea8,630025,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp02-medium&view=agent&step=19
+6,CP03,移动槽位放盘,medium,Mind2Act,0.0,是,否,,,v1.0.2,CP03_medium_01841b579123411b,26670496551476,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP03,移动槽位放盘,medium,Mind2Act,0.0,是,是,24,27、37,v1.0.2,CP03_medium_01841b579123411b,26670496551476,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP03,移动槽位放盘,medium,Mind2Act,100.0,是,是,8,15,SDK 1.0.7,VAL-CP03-medium-1538cb36306bf79f,600029,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp03-medium&view=agent&step=15
+6,CP04,记忆食谱与控温,medium,Mind2Act,0.0,是,否,,,v1.0.2,CP04-cp04-scale420-candidate-v2-medium-test-f0-r00,420200,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP04,记忆食谱与控温,medium,Mind2Act,0.0,是,是,29,32、33,v1.0.2,CP04-cp04-scale420-candidate-v2-medium-test-f0-r00,420200,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP04,记忆食谱与控温,medium,Mind2Act,10.0,是,是,11,19,SDK 1.0.7,VAL-CP04-medium-0b6d5cbb6f9edca4,610027,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp04-medium&view=agent&step=19
+6,CP05,示范序列复现,medium,Mind2Act,6.25,是,否,,,v1.0.2,CP05_medium_0679a5607469c2c6,1574821728288766,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP05,示范序列复现,medium,Mind2Act,100.0,是,是,41,44,v1.0.2,CP05_medium_0679a5607469c2c6,1574821728288766,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP05,示范序列复现,medium,Mind2Act,100.0,是,是,9,20,SDK 1.0.7,CP05_validation_clean_medium_01,1,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp05-medium&view=agent&step=20
+6,CP06,称重与调整,medium,Mind2Act,,否,否,,,v1.0.2,CP06_medium_clean_000,210000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP06,称重与调整,medium,Mind2Act,,否,否,,,v1.0.2,CP06_medium_clean_000,210000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP06,称重与调整,medium,Mind2Act,5.0,否,是,6,12,SDK 1.0.7,CP06_validation_clean_medium_01,1,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp06-medium&view=agent&step=12
+6,CP07,搭桥通车,medium,Mind2Act,0.0,是,否,,,v1.0.2,CP07_medium_clean_000,25001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP07,搭桥通车,medium,Mind2Act,0.0,是,是,13,16,v1.0.2,CP07_medium_clean_000,25001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP07,搭桥通车,medium,Mind2Act,100.0,是,是,8,14,SDK 1.0.7,CP07_validation_clean_medium_01,1,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp07-medium&view=agent&step=14
+6,CP08,按蓝图搭积木,medium,Mind2Act,0.0,是,否,,,v1.0.2,CP08_medium_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP08,按蓝图搭积木,medium,Mind2Act,7.5,是,否,,,v1.0.2,CP08_medium_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP08,按蓝图搭积木,medium,Mind2Act,100.0,是,是,12,18,SDK 1.0.7,CP08_validation_clean_medium_01,1,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp08-medium&view=agent&step=18
+6,CP09,恢复白板图案,medium,Mind2Act,0.0,是,否,,,v1.0.2,CP09_medium_clean_000,50,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP09,恢复白板图案,medium,Mind2Act,0.0,是,是,13,16、27,v1.0.2,CP09_medium_clean_000,50,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP09,恢复白板图案,medium,Mind2Act,5.0,是,是,8,14,SDK 1.0.7,VAL-CP09-medium-2110e5a0efd03be4,710017,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp09-medium&view=agent&step=14
+6,CP10,按颜色回击或躲避,medium,Mind2Act,,否,否,,,v1.0.2,CP10_medium_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP10,按颜色回击或躲避,medium,Mind2Act,,否,否,,,v1.0.2,CP10_medium_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP10,按颜色回击或躲避,medium,Mind2Act,100.0,否,是,11,23,SDK 1.0.7,VAL-CP10-medium-0359b66b336cdd9f,200002,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp10-medium&view=agent&step=23
+6,DR1,传送带拾取,medium,Act,100.0,是,否,,,v1.0.2,DR1_medium_02c2e536a1c5d20c,3036092473797,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,DR1,传送带拾取,medium,Act,100.0,是,否,,,v1.0.2,DR1_medium_02c2e536a1c5d20c,3036092473797,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,DR1,传送带拾取,medium,Act,100.0,是,是,9,15,SDK 1.0.7,VAL-DR1-medium-compose-0a43c5ac72faf790,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/dr1-medium&view=agent&step=15
+6,DR2,动态提示响应,medium,Act,100.0,是,是,7,10、12、18,v1.0.2,DR2_medium_05f4aa61b68afbdb,6548388689546,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,DR2,动态提示响应,medium,Act,100.0,是,是,12,15,v1.0.2,DR2_medium_05f4aa61b68afbdb,6548388689546,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,DR2,动态提示响应,medium,Act,100.0,是,是,7,21,SDK 1.0.7,VAL_DR2_medium_001,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/dr2-medium&view=agent&step=21
+6,DR3,穿过移动闸门,medium,Act,100.0,是,否,,,v1.0.2,DR3_medium_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,DR3,穿过移动闸门,medium,Act,100.0,是,是,14,17,v1.0.2,DR3_medium_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,DR3,穿过移动闸门,medium,Act,100.0,是,是,8,14,SDK 1.0.7,VAL_DR3_medium_001,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/dr3-medium&view=agent&step=14
+6,DR4,托盘运球,medium,Act,0.0,是,否,,,v1.0.2,DR4_medium_clean_000,721000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,DR4,托盘运球,medium,Act,0.0,是,是,10,13、15,v1.0.2,DR4_medium_clean_000,721000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,DR4,托盘运球,medium,Act,0.0,是,是,9,22,SDK 1.0.7,VAL_DR4_medium_001,731000,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/dr4-medium&view=agent&step=22
+6,E1,记忆相邻批次,medium,Mind,100.0,是,否,,,v1.0.7,E_medium_039a7f193b8d2d44,4470134215286587,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,E1,记忆相邻批次,medium,Mind,11.0,是,否,,,v1.0.7,E_medium_039a7f193b8d2d44,4470134215286587,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,E1,记忆相邻批次,medium,Mind,100.0,是,是,15,30,SDK 1.0.7,VAL-E1-medium-1009f9095e873caf,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/e1-medium&view=agent&step=30
+6,E2,对象编码计算,medium,Mind,100.0,是,否,,,v1.0.2,E2_medium_clean_000,9000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,E2,对象编码计算,medium,Mind,100.0,是,是,11,14,v1.0.2,E2_medium_clean_000,9000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,E2,对象编码计算,medium,Mind,100.0,是,是,7,13,SDK 1.0.7,VAL-E2-medium-16958c309c7d5fea,10006,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/e2-medium&view=agent&step=13
+6,F1,反馈规则学习,medium,Mind,100.0,是,否,,,v1.0.2,F_medium_04063cd0c373e040,4424836629363,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,F1,反馈规则学习,medium,Mind,100.0,是,否,,,v1.0.2,F_medium_04063cd0c373e040,4424836629363,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,F1,反馈规则学习,medium,Mind,100.0,是,是,8,14,SDK 1.0.7,VAL-F1-medium-13885574cd14232c,20260937,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/f1-medium&view=agent&step=14
+6,F2,推断颜色排列,medium,Mind,100.0,是,否,,,v1.0.2,F2_medium_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,F2,推断颜色排列,medium,Mind,100.0,是,否,,,v1.0.2,F2_medium_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,F2,推断颜色排列,medium,Mind,100.0,是,是,7,18,SDK 1.0.7,VAL-F2-composition-medium-08e718d9027f581f,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/f2-medium&view=agent&step=18
+6,M1,追踪目标与路线,medium,Mind,0.0,是,否,,,v1.0.2,M_medium_00e2e43ac9c06cfe,755650665459305,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,M1,追踪目标与路线,medium,Mind,0.0,是,否,,,v1.0.2,M_medium_00e2e43ac9c06cfe,755650665459305,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,M1,追踪目标与路线,medium,Mind,0.0,是,是,19,27,SDK 1.0.7,VAL-M1-medium-377681f6b2714381,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/m1-medium&view=agent&step=27
+6,M2,配对记忆,medium,Mind,100.0,是,否,,,v1.0.2,M2_medium_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,M2,配对记忆,medium,Mind,100.0,是,否,,,v1.0.2,M2_medium_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,M2,配对记忆,medium,Mind,100.0,是,是,8,17,SDK 1.0.7,VAL-M2-medium-1b9313ab860a2c1d,112,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/m2-medium&view=agent&step=17
+6,P1,记忆订单配料,medium,Mind,0.0,是,否,,,v1.0.2,P_medium_023d50a5c11b3d25,2462369300763,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,P1,记忆订单配料,medium,Mind,100.0,是,否,,,v1.0.2,P_medium_023d50a5c11b3d25,2462369300763,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,P1,记忆订单配料,medium,Mind,100.0,是,是,20,26,SDK 1.0.7,VAL-P1-medium-15617b09b25feb90,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/p1-medium&view=agent&step=26
+6,P2,蒸笼顺序复原,medium,Mind,0.0,是,否,,,v1.0.2,P2_medium_clean_000,10000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,P2,蒸笼顺序复原,medium,Mind,0.0,是,否,,,v1.0.2,P2_medium_clean_000,10000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,P2,蒸笼顺序复原,medium,Mind,100.0,是,是,9,50,SDK 1.0.7,VAL-P2-medium-0968fa6798a453c3,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/p2-medium&view=agent&step=50
+6,PR1,电阻调节,medium,Act,13.41989180445671,是,否,,,v1.0.2,PR1_medium_0028012d4726de1b,171818436390,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR1,电阻调节,medium,Act,100.0,是,否,,,v1.0.2,PR1_medium_0028012d4726de1b,171818436390,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR1,电阻调节,medium,Act,100.0,是,是,10,16,SDK 1.0.7,PR1_medium_validation_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr1-medium&view=agent&step=16
+6,PR2,电压调节,medium,Act,0.0,是,否,,,v1.0.2,PR2_medium_03111d550a742584,3372041439860,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR2,电压调节,medium,Act,100.0,是,是,13,16,v1.0.2,PR2_medium_03111d550a742584,3372041439860,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR2,电压调节,medium,Act,100.0,是,是,10,17,SDK 1.0.7,PR2_medium_validation_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr2-medium&view=agent&step=17
+6,PR3,描摹路径,medium,Act,0.0,是,否,,,v1.0.2,PR3_medium_01fcdd0502eb5b91,34968823672501,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR3,描摹路径,medium,Act,0.0,是,是,18,21、36,v1.0.2,PR3_medium_01fcdd0502eb5b91,34968823672501,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR3,描摹路径,medium,Act,100.0,是,是,8,25,SDK 1.0.7,VAL_PR3_medium_001,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr3-medium&view=agent&step=25
+6,PR4,折叠方巾,medium,Act,0.0,是,否,,,v1.0.2,PR4_medium_clean_000,420050,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR4,折叠方巾,medium,Act,0.0,是,是,24,27,v1.0.2,PR4_medium_clean_000,420050,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR4,折叠方巾,medium,Act,100.0,是,是,10,16,SDK 1.0.6,VAL_PR4_medium_001,431002,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr4-medium&view=agent&step=16
+6,PR5,定向盖章,medium,Act,0.0,是,否,,,v1.0.2,PR5_medium_clean_000,910000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR5,定向盖章,medium,Act,11.0,是,是,11,14、15,v1.0.2,PR5_medium_clean_000,910000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR5,定向盖章,medium,Act,100.0,是,是,8,14,SDK 1.0.6,VAL_PR5_medium_001,16,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr5-medium&view=agent&step=14
+6,PR6,多米诺骨牌,medium,Act,0.0,是,否,,,v1.0.2,PR6_medium_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR6,多米诺骨牌,medium,Act,100.0,是,是,11,14,v1.0.2,PR6_medium_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR6,多米诺骨牌,medium,Act,0.0,是,是,13,25,SDK 1.0.6,VAL_PR6_medium_001,10,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr6-medium&view=agent&step=25
+6,S1,旋转槽位记忆,medium,Mind,0.0,是,否,,,v1.0.2,S_medium_0a3507934a4ff1df,11222876637775,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,S1,旋转槽位记忆,medium,Mind,100.0,是,否,,,v1.0.2,S_medium_0a3507934a4ff1df,11222876637775,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,S1,旋转槽位记忆,medium,Mind,100.0,是,是,14,20,SDK 1.0.7,VAL-S1-medium-075183c3803d7d82,10005,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/s1-medium&view=agent&step=20
+6,S2,隐藏障碍导航,medium,Mind,100.0,是,否,,,v1.0.2,S2_medium_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,S2,隐藏障碍导航,medium,Mind,100.0,是,否,,,v1.0.2,S2_medium_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,S2,隐藏障碍导航,medium,Mind,100.0,是,是,7,14,SDK 1.0.7,VAL-S2-medium-106fae2fbabbb4e9,3822,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/s2-medium&view=agent&step=14
+6,CP01,记忆配餐,hard,Mind2Act,0.0,是,否,,,v1.0.2,CP01_hard_06aa21a118b8ab11,117244454603658,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP01,记忆配餐,hard,Mind2Act,7.0,是,否,,,v1.0.2,CP01_hard_06aa21a118b8ab11,117244454603658,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP01,记忆配餐,hard,Mind2Act,0.0,是,是,24,33,SDK 1.0.7,VAL-CP01-hard-08f69bb02c5ae060,620019,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp01-hard&view=agent&step=33
+6,CP02,旋转蛋糕摆盘,hard,Mind2Act,0.0,是,否,,,v1.0.2,CP02_hard_08430b8505f61048,145344785571681,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP02,旋转蛋糕摆盘,hard,Mind2Act,5.833333333333333,是,否,,,v1.0.2,CP02_hard_08430b8505f61048,145344785571681,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP02,旋转蛋糕摆盘,hard,Mind2Act,100.0,是,是,9,17,SDK 1.0.7,VAL-CP02-hard-1164facff9b2121e,630017,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp02-hard&view=agent&step=17
+6,CP03,移动槽位放盘,hard,Mind2Act,0.0,是,否,,,v1.0.2,CP03_hard_02149a844f4c7c37,4383580791621050,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP03,移动槽位放盘,hard,Mind2Act,0.0,是,是,12,15、24,v1.0.2,CP03_hard_02149a844f4c7c37,4383580791621050,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP03,移动槽位放盘,hard,Mind2Act,100.0,是,是,10,17,SDK 1.0.7,VAL-CP03-hard-1f8a14969fcf1f9d,600012,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp03-hard&view=agent&step=17
+6,CP04,记忆食谱与控温,hard,Mind2Act,0.0,是,否,,,v1.0.2,CP04-cp04-scale420-candidate-v2-hard-test-f0-r00,420250,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP04,记忆食谱与控温,hard,Mind2Act,0.0,是,是,22,25,v1.0.2,CP04-cp04-scale420-candidate-v2-hard-test-f0-r00,420250,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP04,记忆食谱与控温,hard,Mind2Act,2.3333333333333335,是,是,8,14,SDK 1.0.7,VAL-CP04-hard-0b9b88e8641221d7,610012,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp04-hard&view=agent&step=14
+6,CP05,示范序列复现,hard,Mind2Act,4.666666666666667,是,否,,,v1.0.2,CP05_hard_0b0a425c5d837ed9,3739702259274469,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP05,示范序列复现,hard,Mind2Act,7.0,是,否,,,v1.0.2,CP05_hard_0b0a425c5d837ed9,3739702259274469,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP05,示范序列复现,hard,Mind2Act,100.0,是,是,7,15,SDK 1.0.7,CP05_validation_clean_hard_01,1,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp05-hard&view=agent&step=15
+6,CP06,称重与调整,hard,Mind2Act,,否,否,,,v1.0.2,CP06_hard_clean_000,310000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP06,称重与调整,hard,Mind2Act,,否,否,,,v1.0.2,CP06_hard_clean_000,310000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP06,称重与调整,hard,Mind2Act,5.6,否,是,8,22,SDK 1.0.7,CP06_validation_clean_hard_01,1,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp06-hard&view=agent&step=22
+6,CP07,搭桥通车,hard,Mind2Act,0.0,是,是,18,21、30,v1.0.2,CP07_hard_clean_000,25001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP07,搭桥通车,hard,Mind2Act,0.0,是,是,19,22、37,v1.0.2,CP07_hard_clean_000,25001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP07,搭桥通车,hard,Mind2Act,0.0,是,是,10,21,SDK 1.0.7,CP07_validation_clean_hard_01,1,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp07-hard&view=agent&step=21
+6,CP08,按蓝图搭积木,hard,Mind2Act,1.4,是,否,,,v1.0.2,CP08_hard_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP08,按蓝图搭积木,hard,Mind2Act,5.6,是,是,18,21、26,v1.0.2,CP08_hard_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP08,按蓝图搭积木,hard,Mind2Act,100.0,是,是,13,19,SDK 1.0.7,CP08_validation_clean_hard_01,1,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp08-hard&view=agent&step=19
+6,CP09,恢复白板图案,hard,Mind2Act,0.0,是,是,19,22、28、47,v1.0.2,CP09_hard_clean_000,50,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP09,恢复白板图案,hard,Mind2Act,0.0,是,是,12,15,v1.0.2,CP09_hard_clean_000,50,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP09,恢复白板图案,hard,Mind2Act,4.666666666666667,是,是,10,16,SDK 1.0.7,VAL-CP09-hard-26ccd01cca745805,710028,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp09-hard&view=agent&step=16
+6,CP10,按颜色回击或躲避,hard,Mind2Act,,否,否,,,v1.0.2,CP10_hard_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,CP10,按颜色回击或躲避,hard,Mind2Act,,否,否,,,v1.0.2,CP10_hard_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,CP10,按颜色回击或躲避,hard,Mind2Act,100.0,否,是,14,21,SDK 1.0.7,VAL-CP10-hard-3b94abeec76746c3,200004,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/cp10-hard&view=agent&step=21
+6,DR1,传送带拾取,hard,Act,8.571428571428571,是,否,,,v1.0.2,DR1_hard_055e789ce0846b76,5903308611716,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,DR1,传送带拾取,hard,Act,100.0,是,否,,,v1.0.2,DR1_hard_055e789ce0846b76,5903308611716,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,DR1,传送带拾取,hard,Act,100.0,是,是,11,17,SDK 1.0.7,VAL-DR1-hard-compose-10614c900b8d5768,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/dr1-hard&view=agent&step=17
+6,DR2,动态提示响应,hard,Act,100.0,是,否,,,v1.0.2,DR2_hard_08a06bd00a9c6ef6,261327908450362,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,DR2,动态提示响应,hard,Act,100.0,是,否,,,v1.0.2,DR2_hard_08a06bd00a9c6ef6,261327908450362,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,DR2,动态提示响应,hard,Act,100.0,是,是,6,26,SDK 1.0.7,VAL_DR2_hard_001,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/dr2-hard&view=agent&step=26
+6,DR3,穿过移动闸门,hard,Act,0.0,是,否,,,v1.0.2,DR3_hard_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,DR3,穿过移动闸门,hard,Act,100.0,是,否,,,v1.0.2,DR3_hard_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,DR3,穿过移动闸门,hard,Act,100.0,是,是,10,16,SDK 1.0.7,VAL_DR3_hard_001,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/dr3-hard&view=agent&step=16
+6,DR4,托盘运球,hard,Act,0.0,是,是,17,20,v1.0.2,DR4_hard_clean_000,722000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,DR4,托盘运球,hard,Act,0.0,是,是,17,20,v1.0.2,DR4_hard_clean_000,722000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,DR4,托盘运球,hard,Act,0.0,是,是,9,15,SDK 1.0.7,VAL_DR4_hard_001,732000,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/dr4-hard&view=agent&step=15
+6,E1,记忆相邻批次,hard,Mind,100.0,是,否,,,v1.0.7,E_hard_021da669a8df3602,4337718179274324,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,E1,记忆相邻批次,hard,Mind,100.0,是,否,,,v1.0.7,E_hard_021da669a8df3602,4337718179274324,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,E1,记忆相邻批次,hard,Mind,100.0,是,是,16,27,SDK 1.0.7,VAL-E1-hard-050ae6d5f54c473c,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/e1-hard&view=agent&step=27
+6,E2,对象编码计算,hard,Mind,100.0,是,否,,,v1.0.2,E2_hard_clean_000,9000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,E2,对象编码计算,hard,Mind,100.0,是,否,,,v1.0.2,E2_hard_clean_000,9000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,E2,对象编码计算,hard,Mind,100.0,是,是,10,21,SDK 1.0.7,VAL-E2-hard-0434e72f732a71a5,10000,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/e2-hard&view=agent&step=21
+6,F1,反馈规则学习,hard,Mind,100.0,是,否,,,v1.0.2,F_hard_0bc11f9de37e8e3d,2796270672649124,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,F1,反馈规则学习,hard,Mind,100.0,是,否,,,v1.0.2,F_hard_0bc11f9de37e8e3d,2796270672649124,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,F1,反馈规则学习,hard,Mind,100.0,是,否,,,SDK 1.0.7,VAL-F1-hard-2353e9093876da4d,20260946,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/f1-hard&view=agent
+6,F2,推断颜色排列,hard,Mind,100.0,是,否,,,v1.0.2,F2_hard_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,F2,推断颜色排列,hard,Mind,0.0,是,否,,,v1.0.2,F2_hard_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,F2,推断颜色排列,hard,Mind,100.0,是,是,10,21,SDK 1.0.7,VAL-F2-hard-129762c6702166fd,22,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/f2-hard&view=agent&step=21
+6,M1,追踪目标与路线,hard,Mind,0.0,是,否,,,v1.0.2,M_hard_020638de8cb4a746,3269636121726043,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,M1,追踪目标与路线,hard,Mind,0.0,是,否,,,v1.0.2,M_hard_020638de8cb4a746,3269636121726043,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,M1,追踪目标与路线,hard,Mind,0.0,是,是,20,30,SDK 1.0.7,VAL-M1-hard-37b484d02408da28,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/m1-hard&view=agent&step=30
+6,M2,配对记忆,hard,Mind,100.0,是,否,,,v1.0.2,M2_hard_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,M2,配对记忆,hard,Mind,100.0,是,否,,,v1.0.2,M2_hard_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,M2,配对记忆,hard,Mind,100.0,是,是,6,15,SDK 1.0.7,VAL-M2-hard-0c8c77894a864fd1,3497,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/m2-hard&view=agent&step=15
+6,P1,记忆订单配料,hard,Mind,0.0,是,否,,,v1.0.2,P_hard_01f09b965aab6e31,2132914100907,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,P1,记忆订单配料,hard,Mind,7.5,是,否,,,v1.0.2,P_hard_01f09b965aab6e31,2132914100907,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,P1,记忆订单配料,hard,Mind,100.0,是,是,16,22,SDK 1.0.7,VAL-P1-hard-2188e372dfb9a397,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/p1-hard&view=agent&step=22
+6,P2,蒸笼顺序复原,hard,Mind,0.0,是,否,,,v1.0.2,P2_hard_clean_000,10000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,P2,蒸笼顺序复原,hard,Mind,10.0,是,否,,,v1.0.2,P2_hard_clean_000,10000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,P2,蒸笼顺序复原,hard,Mind,100.0,是,是,11,19,SDK 1.0.7,VAL-P2-hard-311cc3b27593e275,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/p2-hard&view=agent&step=19
+6,PR1,电阻调节,hard,Act,0.0,是,否,,,v1.0.2,PR1_hard_00b0c117eca1e299,759153814689,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR1,电阻调节,hard,Act,100.0,是,否,,,v1.0.2,PR1_hard_00b0c117eca1e299,759153814689,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR1,电阻调节,hard,Act,100.0,是,是,11,17,SDK 1.0.7,PR1_hard_validation_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr1-hard&view=agent&step=17
+6,PR2,电压调节,hard,Act,0.0,是,否,,,v1.0.2,PR2_hard_08b0c64d93c7556c,9555334239175,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR2,电压调节,hard,Act,100.0,是,是,16,19、24,v1.0.2,PR2_hard_08b0c64d93c7556c,9555334239175,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR2,电压调节,hard,Act,100.0,是,是,8,14,SDK 1.0.7,PR2_hard_validation_clean_000,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr2-hard&view=agent&step=14
+6,PR3,描摹路径,hard,Act,0.0,是,否,,,v1.0.2,PR3_hard_01e7229cae5ad935,311930002041614,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR3,描摹路径,hard,Act,0.0,是,是,12,15、21、26,v1.0.2,PR3_hard_01e7229cae5ad935,311930002041614,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR3,描摹路径,hard,Act,100.0,是,是,8,24,SDK 1.0.7,VAL-PR3-hard-compose-0edebe626f5815a0,0,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr3-hard&view=agent&step=24
+6,PR4,折叠方巾,hard,Act,0.0,是,是,45,48,v1.0.2,PR4_hard_clean_000,430050,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR4,折叠方巾,hard,Act,0.0,是,是,28,31、33、49,v1.0.2,PR4_hard_clean_000,430050,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR4,折叠方巾,hard,Act,0.0,是,是,11,27,SDK 1.0.6,VAL_PR4_hard_001,432002,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr4-hard&view=agent&step=27
+6,PR5,定向盖章,hard,Act,0.0,是,否,,,v1.0.2,PR5_hard_clean_000,910000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR5,定向盖章,hard,Act,100.0,是,是,14,17、23,v1.0.2,PR5_hard_clean_000,910000,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR5,定向盖章,hard,Act,100.0,是,是,7,38,SDK 1.0.6,VAL_PR5_hard_001,901000,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr5-hard&view=agent&step=38
+6,PR6,多米诺骨牌,hard,Act,0.0,是,是,10,13,v1.0.2,PR6_hard_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,PR6,多米诺骨牌,hard,Act,0.0,是,是,16,19,v1.0.2,PR6_hard_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,PR6,多米诺骨牌,hard,Act,100.0,是,是,10,28,SDK 1.0.6,VAL_PR6_hard_001,16,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/pr6-hard&view=agent&step=28
+6,S1,旋转槽位记忆,hard,Mind,0.0,是,否,,,v1.0.2,S_hard_04a18fda34df3272,5091949688031,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,S1,旋转槽位记忆,hard,Mind,100.0,是,否,,,v1.0.2,S_hard_04a18fda34df3272,5091949688031,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,S1,旋转槽位记忆,hard,Mind,100.0,是,是,9,15,SDK 1.0.7,VAL-S1-hard-088163d046d05619,10010,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/s1-hard&view=agent&step=15
+6,S2,隐藏障碍导航,hard,Mind,100.0,是,否,,,v1.0.2,S2_hard_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.2,S2,隐藏障碍导航,hard,Mind,100.0,是,否,,,v1.0.2,S2_hard_clean_000,5001,https://na2ssss.github.io/mind2act-qwen38-eval/results/#legacy
+6.3,S2,隐藏障碍导航,hard,Mind,100.0,是,是,11,19,SDK 1.0.7,VAL-S2-hard-21d54a2367ccf531,2063,https://na2ssss.github.io/mind2act-qwen38-eval/results/viewer/#run=validation-log/a63/nocal/s2-hard&view=agent&step=19

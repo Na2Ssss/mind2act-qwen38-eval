@@ -4,7 +4,7 @@ const link = (text, url) => Object.assign(el('a', text), {href:url});
 const fmt = x => typeof x === 'number' ? Number(x.toFixed(2)).toString() : '—';
 const nc = x => x ?? '—';
 const levels = {easy:'Easy',medium:'Medium',hard:'Hard'};
-const alternate='astra63-alt19';
+const alternate='astra63-alt19', nocal='astra63-nocal';
 const signed = v => (v>0?'+':'')+fmt(v);
 const scoreGroup = score => score===100?'full':score===0?'zero':'partial';
 const states = {graded:'已出分',running:'运行中',queued:'排队中',error:'异常',pending:'待运行'};
@@ -83,6 +83,13 @@ function draw(id,d){
    metrics:[['加权总分',fmt(s.weighted)],['有效回放',s.total+' / 90'],['满分任务',s.full+' / '+s.total],['工具调用',s.counts.calls.toLocaleString('en-US')],['观察图像',s.counts.observations.toLocaleString('en-US')]],
    cols:['得分','模型请求','执行步骤','仿真时长','录像'],
    values:r=>[fmt(r.score)+(r.timeout?' · 超时':''),r.requests,r.steps,fmt(r.ticks/120)+' s',r.cameras+' 路']});
+ }else if(id===nocal){
+  Object.assign(config,{
+    title:'6.3 Astra · 无相机标定',
+    note:'沿用首轮 90 个实例，隐藏相机内外参与腕部安装变换。两组均使用三路 RGB，无深度图，不可重置，每题限时 30 分钟。总分按 1∶1∶2 加权。点击详情可比较同一实例的首轮表现，拟合步骤直达工具输出。',
+    metrics:[['加权总分',fmt(s.weighted)],['较首轮',signed(s.weighted-s.original_weighted)],['满分任务',s.full+' / '+s.total],['前 15 步出现拟合',d.rows.filter(r=>r.fit?.ordinal<=15).length+' / '+s.total],['模型请求',s.counts.requests.toLocaleString('en-US')]],
+    cols:['无标定','有标定','分差','位置误差','模型请求'],
+    values:r=>[fmt(r.score)+(r.timeout?' · 超时':''),fmt(r.original.score),signed(r.delta),r.fit?.position!=null?(r.fit.flag==='可比'?fmt(r.fit.position)+' mm':'高度特例'):'—',r.requests]});
  }else if(id===alternate){
   Object.assign(config,{
    title:'6.3 Astra · 换实例复测',
@@ -133,6 +140,15 @@ async function showDetails(r){
  };
  if(active==='astra63'){
   target.append(harborDetails(r,'验证实例'));
+ }else if(active===nocal){
+  const columns=el('div');columns.className='comparison';
+  columns.append(harborDetails(r,'无标定'),harborDetails(r.original,'首轮 · 有标定'));target.append(columns);
+  if(r.fit){
+   const v=r.fit,show=(x,suffix)=>x==null?'—':Number(x.toFixed(3))+suffix;
+   const fit=block('腕部投影拟合',fields({'首次拟合工具序号':v.ordinal,'拟合输出步骤':v.step,'焦距相对误差':show(v.f,'%'),'位置误差':show(v.position,' mm'),'旋转误差':show(v.angle,'°'),'20 cm 平面 RMS':show(v.rms,' mm'),'口径':v.flag,'判分记录':v.fact||null}));
+   fit.append(link('查看拟合输出',replayLink(r.key).href+'&step='+v.step),el('br'),link('查看相机参数与真值','./calibration/#'+r.key.split('/').pop()));
+   target.append(fit);
+  }else target.append(el('p','未在工具记录中找到三维投影拟合代码。'));
  }else if(active===alternate){
   const columns=el('div');columns.className='comparison';
   columns.append(harborDetails(r,'复测 · 实例 '+String(r.instance_no).padStart(2,'0')),harborDetails(r.original,'首轮 · 实例 01'));
@@ -164,7 +180,7 @@ async function showDetails(r){
 function filter(){
  if(!display)return;
  const term=$('q').value.trim().toLowerCase(), body=$('body');body.replaceChildren();
- const compare=active===alternate;
+ const compare=active===alternate||active===nocal;
  const subset=display.rows.filter(r=>(!$('group').value||r.group===$('group').value)&&(!$('level').value||r.level===$('level').value)&&(!compare||!$('outcome').value||scoreGroup(r.score)===$('outcome').value)&&[r.cell,names[r.task],r.title].join(' ').toLowerCase().includes(term));
  for(const r of subset){
   const tr=el('tr'),td=el('td',r.task+' · '+(names[r.task]||r.title||r.task));
@@ -179,7 +195,10 @@ function filter(){
    if(compare){
     tr.dataset.result=scoreGroup(r.score);
     tr.dataset.change=r.delta>0?'gain':r.delta<0?'loss':'same';
-    addReplay(r,'复测回放');addReplay(r.original,'首轮回放');
+    if(active===nocal){
+     addReplay(r,'逐步回放');
+     if(r.fit)cell.append(link('拟合步骤',replayLink(r.key).href+'&step='+r.fit.step),' ');
+    }else{addReplay(r,'复测回放');addReplay(r.original,'首轮回放');}
    }else addReplay(r,'逐步回放');
   }
   cell.append(b);tr.append(cell);body.append(tr);
@@ -188,19 +207,19 @@ function filter(){
 }
 async function select(){
  const n=++generation;
- const hash=location.hash.slice(1), compare=hash===alternate;
+ const hash=location.hash.slice(1), compare=hash===alternate||hash===nocal;
  const [study,,baseFile]=datasets.find(x=>x[0]===(compare?'astra63':hash))||datasets[0];
- const id=compare?alternate:study, file=compare?alternate:baseFile;
+ const id=compare?hash:study, file=compare?hash:baseFile;
  try{const data=await json(file);if(generation!==n)return;active=id;display=draw(id,data);display.source=data.source;
  for(const [k,a] of tabs){if(k===study)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  $('harbor-runs').hidden=study!=='astra63';
  for(const a of $('harbor-runs').querySelectorAll('a')){
   if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
- $('score-filter').hidden=!compare;
+ $('score-filter').hidden=!compare; $('cal-link').hidden=study!=='astra63';
  $('outcome').value='';
  $('title').textContent=display.title;$('note').textContent=display.note;$('metrics').replaceChildren(...display.metrics.map(([a,b])=>metric(a,b)));$('download').href='./data/'+file+'.json';
- if(id==='astra63')showHarborScores(data.summary);else showPairedScores(id==='paired'&&data.summary.by_mode?data.summary:null);
+ if(id==='astra63'||id===nocal)showHarborScores(data.summary);else showPairedScores(id==='paired'&&data.summary.by_mode?data.summary:null);
  $('body').closest('table').classList.toggle('harbor-records',study==='astra63');
  $('body').closest('table').classList.toggle('alternate',compare);
  const tr=el('tr');for(const name of ['任务','难度',...display.cols,'记录'])tr.append(el('th',name));$('head').replaceChildren(tr);filter();
