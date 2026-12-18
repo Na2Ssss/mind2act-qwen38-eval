@@ -67,3 +67,5 @@ section{background:white;border:1px solid var(--line);padding:clamp(1rem,2.3vw,2
 #harbor-runs{flex-wrap:wrap}
 @media(max-width:760px){#harbor-runs{gap:.18rem;font-size:clamp(.76rem,3.3vw,.92rem)}#harbor-runs a{padding:.5rem .38rem}.alternate td:nth-child(5)::before{content:'分差 '}}
 @font-face{font-family:'Noto Sans SC Archive';src:url('./calibration/archive.woff') format('woff');font-weight:100 900;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
+
+@font-face{font-family:'Noto Sans SC Archive';src:url('./calibration/success/success.woff') format('woff');font-weight:100 900;unicode-range:U+3000-9FFF,U+FF00-FFEF;font-display:swap}

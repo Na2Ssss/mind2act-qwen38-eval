@@ -36,13 +36,13 @@ const paired = (rows,axis) => {
  return [...cells.values()];
 };
 function historyLink(model,r) {
- return 'https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/#run=task-'+(model==='gpt-6-astra'?'6':'62')+'-'+r.task.toLowerCase()+'-'+r.level+'&from=home';
+ return '../#run=task-'+(model==='gpt-6-astra'?'6':'62')+'-'+r.task.toLowerCase()+'-'+r.level+'&view=agent&from=legacy';
 }
 const neonUrl = value => { const u = new URL(value); return 'https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/neon'+u.pathname+u.search+u.hash; };
 const motionLink = (mode, cell) => link('下载实际动作序列','https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/motion/'+mode+'/'+cell.toLowerCase().replace('/','-')+'.jsonl.gz');
 const fields = (values) => Object.entries(values).filter(([,v])=>v!=null).map(([k,v])=>k+'　'+v).join('\n');
 function replayLink(key){
- return link('打开逐步回放',(key.startsWith('a63/') ? './viewer/#' : 'https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/#')+new URLSearchParams({run:'validation-log/'+key,view:'agent'}));
+ return link('打开逐步回放',((key.startsWith('a63/')||key.startsWith('strict/rgb-wrist-')) ? './viewer/#' : 'https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/#')+new URLSearchParams({run:'validation-log/'+key,view:'agent'}));
 }
 function block(title,content){const d=el('div');d.append(el('h3',title),el('pre',content));return d}
 function line(title,text){const d=el('div');d.append(el('h3',title),el('p',text));return d}
@@ -188,6 +188,7 @@ function filter(){
   for(const v of display.values(r))tr.append(el('td',v));
   const cell=el('td'),b=el('button','详情');
   b.type='button';b.className='detail';b.setAttribute('aria-label',r.cell+' 详情');b.onclick=()=>showDetails(r);
+  if(active==='strict'&&r.key.startsWith('strict/rgb-wrist-'))cell.append(replayLink(r.key),' ');
   if(active==='astra63'||compare){
    const addReplay=(row,label)=>{
     const a=replayLink(row.key);a.textContent=label;a.setAttribute('aria-label',r.cell+' '+label);cell.append(a,' ');
@@ -216,7 +217,7 @@ async function select(){
  for(const a of $('harbor-runs').querySelectorAll('a')){
   if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
- $('score-filter').hidden=!compare; $('cal-link').hidden=study!=='astra63';
+ $('score-filter').hidden=!compare; $('cal-link').hidden=study!=='astra63'&&study!=='legacy'; $('pilot-link').hidden=study!=='strict';
  $('outcome').value='';
  $('title').textContent=display.title;$('note').textContent=display.note;$('metrics').replaceChildren(...display.metrics.map(([a,b])=>metric(a,b)));$('download').href='./data/'+file+'.json';
  if(id==='astra63'||id===nocal)showHarborScores(data.summary);else showPairedScores(id==='paired'&&data.summary.by_mode?data.summary:null);

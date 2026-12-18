@@ -291,7 +291,7 @@
     const ticket = ++serial;
     let params = new URLSearchParams(location.hash.slice(1));
     const requested = params.get('run');
-    if (!requested?.startsWith('validation-log/a63/')) {
+    if (!requested?.startsWith('validation-log/a63/') && !requested?.startsWith('validation-log/strict/rgb-wrist-')) {
       if (!requested) location.replace('../#astra63');
       else if (requested.startsWith('validation-log/')) location.replace('https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/' + location.hash);
       else location.replace('../../' + location.hash);
@@ -334,7 +334,7 @@
     try {
       let trial;
       if (validationKey) {
-        const {loadValidationRun} = await import('../../validation-replay.js?release=nocal-1218');
+        const {loadValidationRun} = await import('../../validation-replay.js?release=rgb-traces-1218');
         trial = await loadValidationRun(validationKey,taskList);
       } else if (id.startsWith('task-') || archivedRetry) {
         const revision = record?.entry.revision;
@@ -370,8 +370,9 @@
     const params = new URLSearchParams(location.hash.slice(1));
     const originLevel = params.get('level');
     const fromStudy = run.archiveTab && params.get('from')!=='home';
-    const back = fromStudy ? '../#'+run.archiveTab : params.get('from')==='home' && Object.hasOwn(levels,originLevel)
-      ? taskHash(originLevel,Object.hasOwn(suiteWeights,params.get('suite'))?params.get('suite'):'all',params.get('q')||'')
+    const fitSource=params.get('from')==='fit';
+    const back = fitSource ? '../calibration/success/'+(run.archiveTab==='strict'?'#pilot':'#runs') : fromStudy ? '../#'+run.archiveTab : params.get('from')==='home' && Object.hasOwn(levels,originLevel)
+      ? '../../'+taskHash(originLevel,Object.hasOwn(suiteWeights,params.get('suite'))?params.get('suite'):'all',params.get('q')||'')
       : taskHash((run.difficulty||'easy').toLowerCase());
     const entry = entriesByRun.get(run.id)?.entry;
     const review = entry?.review;
@@ -387,8 +388,8 @@
     const tabs = [['sim','仿真回放'],['agent','Agent 执行记录'],['result','评分与下载']];
     main.innerHTML=`
       <div class="run-links">
-        <a class="back-link" href="${esc(back)}">← ${fromStudy ? '验证集实验结果' : '任务档案'}</a>
-        ${run.counterpart ? `<a class="other-run" href="#${new URLSearchParams({run:'validation-log/'+run.counterpart.key,view:'agent'})}">${esc(run.counterpart.label)} · ${score(run.counterpart.score)} 分 →</a>` : ''}
+        <a class="back-link" href="${esc(back)}">← ${fitSource?'拟合与满分率':fromStudy?'验证集实验结果':'任务档案'}</a>
+        <span class="paired-runs">${[run.counterpart,run.sameScene].filter(Boolean).map(pair=>`<a class="other-run" href="#${new URLSearchParams({run:'validation-log/'+pair.key,view:'agent',...(fitSource?{from:'fit'}:{})})}">${esc(pair.label)} · ${score(pair.score)} 分 →</a>`).join('')}</span>
       </div>
       <section class="run-heading" data-suite="${esc(run.suite)}">
         <div><p class="eyebrow"><i></i>${esc(run.suite)} <span>/</span> ${esc(run.task)} <span>/</span> ${esc(run.difficulty||'Easy')}</p>
@@ -500,6 +501,9 @@
       const target=Number(new URLSearchParams(location.hash.slice(1)).get('step'));
       const requested=params.has('step') ? run.steps.findIndex(s=>s.id===target) : -1;
       setStep(requested>=0?requested:first,initial==='agent',false);
+      if(requested>=0 && initial==='agent' && params.get('from')==='fit'){
+        main.querySelectorAll('.step.active .tool-call').forEach(call=>{call.open=true});
+      }
     }
     window.scrollTo({top:0,behavior:'instant'});
   }

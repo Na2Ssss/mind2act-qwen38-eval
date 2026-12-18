@@ -4,27 +4,28 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Mind2Act · 轨迹档案</title>
-  <link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/replay.css?v=nocal-1218"><link rel="stylesheet" href="assets/archive.css">
+  <link rel="stylesheet" href="assets/style.css?v=rgb-traces-1218"><link rel="stylesheet" href="assets/replay.css?v=rgb-traces-1218"><link rel="stylesheet" href="assets/archive.css">
+  <link rel="stylesheet" href="../../assets/astra-archive.css">
 </head>
 <body class="world-shell">
   <a class="skip-link" href="#main">跳转到内容</a>
   <header class="site-header">
     <a class="brand" href="../../" aria-label="返回轨迹首页"><span class="brand-icon" aria-hidden="true">m<span>↗</span></span><span>Mind2Act <small>TRAJECTORY ARCHIVE</small></span></a>
-    <nav aria-label="主导航"><a href="../../" class="nav-current">轨迹档案</a><a href="../#paired">验证集轨迹回放</a><a href="https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/results/deepseek/m2-easy.html">DeepSeek 翻牌回放</a><a href="https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/results/qwen/m2-easy.html">Qwen 翻牌回放</a><button id="about-open" class="nav-button">评测说明</button><a href="https://mind2act-world.com/" target="_blank" rel="noreferrer">项目官网 <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="主导航"><a href="../../" class="nav-current">轨迹档案</a><a href="../calibration/success/#runs">三代 Astra 回放</a><a href="https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/results/deepseek/m2-easy.html">DeepSeek 翻牌回放</a><a href="https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/results/qwen/m2-easy.html">Qwen 翻牌回放</a><button id="about-open" class="nav-button">评测说明</button><a href="https://mind2act-world.com/" target="_blank" rel="noreferrer">项目官网 <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main id="main"></main>
   <footer><span>Mind2Act · 从观察到行动</span><span>本地评测记录</span></footer>
   <dialog id="about-dialog" class="about-dialog"><button class="dialog-close" aria-label="关闭">×</button><h2>评测说明</h2>
-    <p>30 项任务，每项分为 Easy、Medium、Hard 三个难度。可查看 6.3 Astra 的 90 条验证集轨迹，以及 6.2 Astra 和 6 Astra 的历史回放。</p><p>6.3 Astra 使用 RGB 图像和相机内外参，单局 30 分钟，无法重置。按仿真结束时的原生评分计分。PR4、PR5、PR6 使用兼容的 SDK 1.0.6，其他任务使用 1.0.7。</p>
-    <p>6 和 6.2 Astra 的历史实验使用 v1.0.9 官方 Verifier 使用原始记录复评，保留每条轨迹的物理状态和终止时刻。173 条来自 v1.0.2 仿真，7 条来自 v1.0.7。需要新场景、在线测量或补充原件的实例单列为待复评。</p>
+    <p>30 项任务，每项分为 Easy、Medium、Hard 三个难度。可查看 6.3 Astra 有标定和无标定各 90 条轨迹、19 条换实例复测，以及历史回放。</p><p>6.3 Astra 使用三路 RGB 图像，无标定组隐藏相机内外参与腕部安装变换，单局 30 分钟，无法重置。按仿真结束时的原生评分计分。PR4、PR5、PR6 使用兼容的 SDK 1.0.6，其他任务使用 1.0.7。</p>
+    <p>6 和 6.2 Astra 的历史实验使用 v1.0.9 官方 Verifier 对原始记录复评，保留每条轨迹的物理状态和终止时刻。173 条来自 v1.0.2 仿真，7 条来自 v1.0.7。需要新场景、在线测量或补充原件的实例单列为待复评。</p>
     <p>Agent 通过设备 SDK 读取三路 RGB 图像、关节状态和实测末端位姿。Agent 可用本地机器人模型求解 IK，再向仿真提交关节轨迹和夹爪指令。</p>
     <p>历史实验中，因模型请求触顶而结束的实例计 0 分。每项任务取三个难度的平均分。Mind、Act 和 Mind2Act 各自按任务取平均，再按 1∶1∶2 加权得到总分。</p>
     <p>执行记录按墙钟时间排列，包含推理和等待。三路录像按仿真物理时间同步播放。工具异常标记来自工具输出和退出码。</p>
     <p>在回放页的「评分与下载」中可以下载执行轨迹、机器人动作和评分记录。</p><div class="reference-links"><a href="https://www.embodied-first-exam.ai/run/?r=robodojo-align-blocks-i00-standard--ltydkux" target="_blank" rel="noreferrer">交互参考 · EFE ↗</a><a href="https://mind2act-world.com/" target="_blank" rel="noreferrer">视觉参考 · Mind2Act ↗</a></div></dialog>
   <dialog id="image-dialog" class="image-dialog"><button class="dialog-close" aria-label="关闭图片">×</button><img id="lightbox-image" alt="Agent 观察图放大"><p id="lightbox-caption"></p></dialog>
-  <noscript>请启用 JavaScript 以查看执行步骤。所有数据均在本地，无需联网。</noscript>
+  <noscript>请启用 JavaScript 以查看执行步骤。部分历史录像和观测图需从原归档站加载。</noscript>
   <script>window.TRACE_RUNS = Object.create(null);</script>
   <script src="data/replay-clocks.js"></script><script src="assets/replay.js"></script>
-  <script src="data/astra63.js"></script><script src="data/tasks.js"></script><script src="assets/app.js?v=nocal-1218"></script>
+  <script src="data/astra63.js"></script><script src="data/tasks.js"></script><script src="assets/app.js?v=rgb-traces-1218"></script>
 </body>
 </html>
