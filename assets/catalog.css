@@ -1,4 +1,4 @@
-@font-face{font-family:CatalogSC;src:url("catalog.woff") format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:CatalogSC;src:url("catalog.woff?v=matrix1") format("woff");font-weight:100 900;font-display:swap}
 #catalog{--sea:#096856;--inkcat:#183245;--subcat:#526979;--linecat:#dce6e8;color:var(--inkcat);font:15px/1.45 "Inter",Arial,CatalogSC,"Noto Sans SC Archive",sans-serif;margin:18px 0 24px;text-align:left;scroll-margin-top:90px}
 #catalog *{box-sizing:border-box}
 .catalog-group{background:white;border-radius:16px;border:1px solid var(--linecat);padding:21px 25px;margin:14px 0;scroll-margin-top:86px}
@@ -8,28 +8,41 @@
 #catalog .catalog-head h2{font:680 23px/1.3 Arial,CatalogSC,sans-serif;color:var(--inkcat);letter-spacing:-.03em;margin:0}
 .catalog-head span,.catalog-help,.catalog-update{font-size:13px;color:var(--subcat)}
 .catalog-update{color:var(--sea);margin-top:4px}
-#catalog .catalog-matrix{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0 4px;font-size:15px;font-variant-numeric:tabular-nums;margin:0 0 9px}
-#catalog .catalog-matrix :is(td,th){background:none;white-space:normal;margin:0;padding:0 4px;text-align:left;border:0;vertical-align:middle;color:var(--inkcat);letter-spacing:0}
+#catalog .catalog-figure{display:block;margin:0;padding:0;border:0;background:none}
+#catalog .catalog-key{display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+#catalog .catalog-key i{display:inline-block;width:106px;height:9px;border-radius:6px;box-shadow:inset 0 0 0 1px #133c4810}
+#catalog .catalog-key span{margin-left:6px}
+#catalog .catalog-matrix{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0 7px;font-size:15px;font-variant-numeric:tabular-nums;margin:0 0 6px}
+#catalog .catalog-matrix :is(td,th){background:none;white-space:normal;margin:0;padding:0 4px;text-align:center;border:0;vertical-align:middle;color:var(--inkcat);letter-spacing:0}
 #catalog .catalog-matrix tr{background:none}
-#catalog .catalog-matrix tr>:first-child{width:21%;padding-left:2px}
-#catalog .catalog-matrix thead th{color:var(--subcat);padding:0 0 6px 19px;font-size:14px;font-weight:600}
-#catalog .catalog-matrix thead th:first-child{padding-left:2px}
-#catalog .catalog-matrix tbody th{font-weight:650;font-size:16px}
-#catalog .catalog-matrix em{display:inline-block;margin-left:8px;font:600 12px/1.5 Arial,CatalogSC,sans-serif;padding:1px 6px;color:#34618c;background:#e8f2fa;border-radius:5px}
-.catalog-hit,.catalog-empty,.catalog-models a{border-radius:10px;display:flex;align-items:center;min-height:53px;padding:10px 14px;gap:10px;position:relative;background:#f0f5f7;border:1px solid transparent;transition:background .15s}
-.catalog-empty{background:#f9fafb;color:#85949e}
-#catalog .catalog-hit b{font:650 21px/1.2 Arial,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+#catalog .catalog-matrix tr>:first-child{width:16%;padding-left:2px;text-align:left}
+#catalog .catalog-matrix thead th{color:var(--subcat);padding-bottom:2px;font-size:14px;font-weight:600}
+#catalog .catalog-matrix tbody th{font-weight:650;font-size:17px}
+#catalog .catalog-hit,#catalog .catalog-empty,.catalog-models a{border-radius:10px;position:relative;background:#f0f5f7;border:1px solid transparent}
+#catalog .catalog-hit,#catalog .catalog-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;min-height:82px}
+#catalog .catalog-hit{background:var(--cell,#edf5fc);color:#0b3437;transition:box-shadow .15s}
+#catalog .catalog-hit.catalog-deep{color:white}
+#catalog .catalog-empty{background:repeating-linear-gradient(-45deg,#f7f9f9 0 6px,#edf1f2 6px 7px);border-color:#e3ebed;color:#596c78;font-size:14px}
+#catalog .catalog-hit b{font:700 27px/1.1 Arial,sans-serif;letter-spacing:-.025em;white-space:nowrap}
 #catalog small{color:var(--subcat);font:500 14px/1.35 Arial,CatalogSC,sans-serif;white-space:nowrap}
-.catalog-hit>span,.catalog-models a>span{color:#63828b;margin-left:auto;font-size:16px}
-#catalog .catalog-active{background:#e5f5ef;color:var(--sea)}
-.catalog-hit i{display:inline-block;height:7px;width:7px;background:#119779;border-radius:50%;margin-right:6px;vertical-align:middle}
-#catalog :is(.catalog-hit,.catalog-models a):hover,#catalog a[aria-current]{background:#dbf2eb;border-color:#7fc3ae;color:#075a4d}
+#catalog .catalog-hit small{color:inherit;font-size:13px}
+.catalog-models a>span{color:#63828b;font-size:16px}
+.catalog-hit>span{position:absolute;right:12px;top:7px;font-size:16px;opacity:.8}
+#catalog .catalog-active{color:#25577c;border:1px dashed #8baec6}
+.catalog-hit i{display:inline-block;height:7px;width:7px;background:currentColor;border-radius:50%;margin-right:6px;vertical-align:middle}
+#catalog .catalog-hit:is(:hover,[aria-current]){box-shadow:inset 0 0 0 2px currentColor,inset 0 0 0 4px var(--cell,#edf5fc);border-color:var(--cell,#8baec6)}
+#catalog .catalog-models a:hover,#catalog .catalog-extras a[aria-current]{background:#dbf2eb;border-color:#7fc3ae;color:#075a4d}
+#catalog .catalog-help{display:block;background:none;padding:0;color:var(--subcat);text-align:left;line-height:1.65}
+#catalog .catalog-help span{display:block}
+#catalog .catalog-actions{display:flex;align-items:center;justify-content:space-between;margin-top:9px;color:var(--subcat);font-size:13px}
+#catalog .catalog-actions a{font-weight:600;color:var(--sea)}
+#catalog .catalog-actions a:hover{text-decoration:underline;text-underline-offset:3px}
 .catalog-extras{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;border-top:1px solid var(--linecat);padding-top:11px}
 #catalog .catalog-extras a{font-size:13px;font-weight:600;color:#37596b}
 #catalog .catalog-extras a:first-child{color:var(--sea)}
 #catalog .catalog-extras a:hover{text-decoration:underline;text-underline-offset:4px}
 .catalog-models{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.catalog-models a{display:grid;gap:4px;padding:13px 14px;align-content:center}
+.catalog-models a{display:grid;gap:4px;min-height:53px;padding:13px 14px;align-content:center}
 .catalog-models a>span{position:absolute;right:11px;top:9px}
 #catalog .catalog-models small{font-size:13px}
 #catalog .catalog-models b{font:650 15px/1.3 Arial,sans-serif;letter-spacing:-.02em}
@@ -54,10 +67,7 @@
 @media(max-width:1000px){
  .catalog-models{grid-template-columns:repeat(3,1fr)}
  .catalog-group{padding:16px}
- .catalog-hit,.catalog-empty{display:grid;gap:2px;padding:9px 11px}
- .catalog-hit>span{position:absolute;right:9px;top:7px}
- #catalog .catalog-matrix em{margin:3px 0 0;display:table}
- #catalog .catalog-matrix thead th{padding-left:15px}
+ #catalog .catalog-matrix tr>:first-child{width:18%}
 }
 @media(max-width:700px){
  .catalog-models{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -68,15 +78,18 @@
  .catalog-head span,.catalog-help,.catalog-update{font-size:12px}
  #catalog .catalog-head h2{font-size:20px}
  .catalog-group{padding:13px 10px}
- #catalog .catalog-matrix tr>:first-child{width:23%;padding:0}
- #catalog .catalog-matrix :is(td,th){padding:0 2px;text-align:center}
+ #catalog .catalog-key{gap:4px}
+ #catalog .catalog-key i{width:54px;height:7px}
+ #catalog .catalog-matrix{border-spacing:0 5px}
+ #catalog .catalog-matrix tr>:first-child{width:21%;padding:0}
+ #catalog .catalog-matrix :is(td,th){padding:0 2px}
  #catalog .catalog-matrix thead th{font-size:12px;padding:0 1px 3px}
  #catalog .catalog-matrix thead th span{display:block;font-size:11px}
- #catalog .catalog-matrix tr th:first-child{text-align:left;font-size:12px}
- #catalog .catalog-matrix em{font-size:10px;white-space:nowrap;padding:1px 3px}
- .catalog-hit,.catalog-empty{padding:7px 0;min-height:58px;gap:2px;border-radius:8px}
- #catalog .catalog-hit b{font-size:clamp(14px,4vw,18px)}
- #catalog .catalog-hit small{font-size:11px}
+ #catalog .catalog-matrix tr th:first-child{font-size:clamp(11px,3vw,14px)}
+ #catalog .catalog-hit,#catalog .catalog-empty{min-height:68px;gap:3px;border-radius:8px}
+ #catalog .catalog-hit b{font-size:clamp(15px,4.5vw,22px)}
+ #catalog .catalog-hit small{font-size:clamp(10px,2.65vw,12px)}
+ #catalog .catalog-empty,#catalog .catalog-actions,#catalog .catalog-help{font-size:12px}
  .catalog-hit>span{display:none}
  .catalog-hit i{width:5px;height:5px;margin-right:3px}
  #catalog .catalog-active small{font-size:10px;white-space:normal;letter-spacing:-.03em}
