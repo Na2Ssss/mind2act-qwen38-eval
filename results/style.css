@@ -12,7 +12,7 @@ section{background:white;border:1px solid var(--line);padding:clamp(1rem,2.3vw,2
 #paired-scores:not([hidden]){margin-top:1rem}
 
 #paired-scores tbody th{font-weight:550}
-#paired-scores tr>:last-child{font-weight:650;color:var(--green)}
+#paired-scores table:not(.level-scores) tr>:last-child,#paired-scores .level-scores tr>:nth-child(2){font-weight:650;color:var(--green)}
 .harbor-records td a{font-weight:600;text-underline-offset:.2em}
 .harbor-records td:last-child{text-align:right}
 .harbor-records tr:hover{background:var(--soft)}

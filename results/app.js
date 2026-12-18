@@ -47,7 +47,7 @@ const datasets = [
  ...Object.keys(resetModes).map(k=>[k,k,'paired'])
 ];
 const json = async file => {
- const response = await fetch('./data/'+file+'.json'+(file===depth||isCalibrated(file)?'?v=depth-archive-20261218172342':''));
+ const response = await fetch('./data/'+file+'.json'+(file===depth||isCalibrated(file)?'?v=depth-archive-20261218231811':''));
  if (!response.ok) throw Error(response.status);
  return response.json();
 };
@@ -101,13 +101,14 @@ function showPairedScores(summary) {
 }
 function showHarborScores(s) {
  const panel=$('paired-scores'),table=el('table'),header=table.createTHead().insertRow();
- table.setAttribute('aria-label','6.3 Astra 各难度得分');
- for (const name of ['难度','满分任务','Mind','Act','Mind2Act','加权总分'])header.append(el('th',name));
+ table.className='level-scores';
+ table.setAttribute('aria-label',$('title').textContent+' 各难度得分');
+ for (const name of ['难度','加权总分','满分任务','Mind','Act','Mind2Act'])header.append(el('th',name));
  const body=table.createTBody();
  for (const level of ['easy','medium','hard','all']) {
    const record=level==='all'?s:s.levels[level],row=body.insertRow();
    row.append(el('th',levels[level]||'全部'));
-   for(const value of [record.full+' / '+record.total,...['Mind','Act','Mind2Act'].map(g=>fmt(record.groups[g])),fmt(record.weighted)])row.append(el('td',value));
+   for(const value of [record.weighted.toFixed(2),record.full+' / '+record.total,...['Mind','Act','Mind2Act'].map(g=>fmt(record.groups[g]))])row.append(el('td',value));
  }
  panel.replaceChildren(table);panel.hidden=false;
 }

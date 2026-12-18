@@ -334,7 +334,7 @@
     try {
       let trial;
       if (validationKey) {
-        const {loadValidationRun} = await import('../../validation-replay.js?release=depth-archive-20261218172342');
+        const {loadValidationRun} = await import('../../validation-replay.js?release=depth-archive-20261218231811');
         trial = await loadValidationRun(validationKey,taskList);
       } else if (id.startsWith('task-') || archivedRetry) {
         const revision = record?.entry.revision;
@@ -399,6 +399,7 @@
       </section>
       ${reviewText ? `<p class="review-provenance">${reviewText}</p>` : ''}
       ${warning}
+      ${run.preview ? '<div class="notice">原图暂时无法加载，当前显示站内缩略图。执行记录和评分完整。</div>' : ''}
       <div class="run-statline"><span><b>${run.step_count}</b>执行步骤</span>${run.requests!=null?`<span><b>${fmt(run.requests)}</b>模型请求</span>`:''}<span><b>${run.tool_calls}</b>工具调用</span><span><b>${run.image_count}</b>观察图像</span><span><b>${run.physics_s==null?'—':run.physics_s.toFixed(2)} s</b>物理时间</span><span><b>${clock(run.wall_s)}</b>整轮墙钟</span></div>
       ${runTokenUsage(entry,run.trial)}
       <details class="task-brief"><summary>任务说明</summary><p>${esc(run.instruction)}</p></details>
