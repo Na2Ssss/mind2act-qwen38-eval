@@ -334,7 +334,7 @@
     try {
       let trial;
       if (validationKey) {
-        const {loadValidationRun} = await import('../../validation-replay.js?release=depth-archive-1218');
+        const {loadValidationRun} = await import('../../validation-replay.js?release=depth-archive-20261218153831');
         trial = await loadValidationRun(validationKey,taskList);
       } else if (id.startsWith('task-') || archivedRetry) {
         const revision = record?.entry.revision;

@@ -101,3 +101,10 @@
  .results-page .single-archive td:last-child{display:flex;align-items:center;gap:13px;flex-basis:100%}
  .results-page .single-archive td button{padding:4px 9px}
 }
+
+#depth-groups{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;scroll-margin-top:76px}
+#depth-groups[hidden]{display:none}
+#depth-groups a{border:1px solid #cfdfdf;border-radius:9px;padding:7px 12px;text-decoration:none;color:#264859;background:#f5f9f9;font-size:14px;font-weight:600}
+#depth-groups a:hover{border-color:#7ab8ab}
+#depth-groups a[aria-current]{background:#096856;color:white;border-color:#096856}
+@media(max-width:700px){#depth-groups a{padding:6px 9px;font-size:12px}}

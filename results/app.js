@@ -5,6 +5,27 @@ const fmt = x => typeof x === 'number' ? Number(x.toFixed(2)).toString() : '—'
 const nc = x => x ?? '—';
 const levels = {easy:'Easy',medium:'Medium',hard:'Hard'};
 const depth='astra63-rgbd';
+const firstMiss = row => row.original.score < 100;
+const gained = row => firstMiss(row) && row.score === 100;
+const depthGroups = [
+ [depth, '全部已出分', () => true],
+ [depth+'-first19', '首轮未满分', firstMiss],
+ [depth+'-gains', '本轮补到满分', gained],
+ [depth+'-unique', '仅 RGB-D 满分', row => gained(row) && row.unmarked.score < 100],
+ [depth+'-remaining', '两轮均未满分', row => firstMiss(row) && row.score < 100]
+];
+function showDepthGroups(rows, selected) {
+ const links=$('depth-groups');
+ links.hidden=!rows;
+ links.replaceChildren();
+ if(!rows)return;
+ for(const [hash,label,accept] of depthGroups){
+  const a=link(label+' '+rows.filter(accept).length, '#'+hash);
+  if(hash===selected)a.setAttribute('aria-current','page');
+  links.append(a);
+ }
+}
+
 const alternate='astra63-alt19', nocal='astra63-nocal';
 const signed = v => (v>0?'+':'')+fmt(v);
 const scoreGroup = score => score===100?'full':score===0?'zero':'partial';
@@ -23,7 +44,7 @@ const datasets = [
  ...Object.keys(resetModes).map(k=>[k,k,'paired'])
 ];
 const json = async file => {
- const response = await fetch('./data/'+file+'.json'+(file===depth?'?v=depth-archive-1218':''));
+ const response = await fetch('./data/'+file+'.json'+(file===depth?'?v=depth-archive-20261218153831':''));
  if (!response.ok) throw Error(response.status);
  return response.json();
 };
@@ -93,8 +114,8 @@ function draw(id,d){
  if(id===depth){
   const stamp=new Date(d.as_of).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
   Object.assign(config,{title:'6.3 Astra · RGB-D + 内外参',
-   note:'与另外两组逐题使用相同实例，不可重置，每题限时 30 分钟。优先评测首轮未满分的 19 题。'+(s.total<90?'只列出已出分轨迹，暂不计算整组总分。':'')+'深度读取按相机接口调用计数。更新于 '+stamp+'（北京）。',
-   metrics:[...(s.total===90?[['加权总分',fmt(s.weighted)]]:[]),['已出分',s.total+' / 90'],['满分任务',s.full+' / '+s.total],['首轮未满分中已重测',s.previous_failures+' / 19'],['新获满分',s.gains+' 题'],['深度读取',s.reads.toLocaleString('en-US')]],
+   note:'与另外两组逐题使用相同实例，不可重置，每题限时 30 分钟。首轮指 RGB 加内外参组。优先重测该组未满分的 19 题。「仅 RGB-D 满分」指另两种观测条件都没拿到满分。'+(s.total<90?'只列出已出分轨迹，暂不计算整组总分。':'')+'深度读取按相机接口调用计数。更新于 '+stamp+'（北京）。',
+   metrics:[...(s.total===90?[['加权总分',fmt(s.weighted)]]:[]),['已出分',s.total+' / 90'],['满分任务',s.full+' / '+s.total],['首轮未满分中已重测',s.previous_failures+' / 19'],['其中本轮满分',s.gains+' / '+s.previous_failures],['深度读取',s.reads.toLocaleString('en-US')]],
    cols:['RGB-D + 内外参','RGB + 内外参','纯 RGB','深度读取','模型请求'],
    values:r=>[fmt(r.score),fmt(r.original.score),fmt(r.unmarked.score),Object.values(r.depth_reads).reduce((x,y)=>x+y,0),r.requests]});
  }else if(byMode(id)){
@@ -258,13 +279,17 @@ function filter(){
 }
 async function select(){
  const n=++generation;
- const hash=location.hash.slice(1), compare=hash===alternate||hash===nocal||hash===depth;
+ const route=location.hash.slice(1);
+ const cohort=depthGroups.find(([id])=>id===route);
+ const hash=cohort?depth:route, compare=hash===alternate||hash===nocal||hash===depth;
  const anchor=hash==='catalog'||hash==='others';
  if(anchor && display){scrollToSection(hash);return;}
  const [study,,baseFile]=datasets.find(x=>x[0]===(compare?'astra63':hash))||datasets[0];
  const id=compare?hash:study, file=compare?hash:baseFile;
  catalog.innerHTML=indexHTML('./',hash);
  try{const data=await json(file);if(generation!==n)return;active=id;display=draw(id,data);display.source=data.source;
+ showDepthGroups(cohort?data.rows:null,route);
+ if(cohort)display.rows=data.rows.filter(cohort[2]);
  if(Object.hasOwn(resetModes,id))display.pairs=new Map(data.rows.filter(r=>r.mode!==resetModes[id]).map(r=>[r.cell,r]));
  $('case-link').hidden=study!=='astra63';
  $('harbor-runs').hidden=study!=='astra63';
@@ -273,7 +298,7 @@ async function select(){
  }
  $('score-filter').hidden=!(compare||id==='astra63'||byMode(id)||id==='validation'||id==='qwen38'); $('cal-link').hidden=id===depth||(study!=='astra63'&&study!=='legacy'); $('pilot-link').hidden=study!=='strict';
  for(const x of ['q','group','level','outcome'])$(x).value='';
- $('download').textContent=byMode(id)?'下载该批次全部数据':'下载实验数据';
+ $('download').textContent=byMode(id)||id===depth?'下载该批次全部数据':'下载实验数据';
  $('title').textContent=display.title;$('note').textContent=display.note;$('metrics').replaceChildren(...display.metrics.map(([a,b])=>metric(a,b)));$('download').href='./data/'+file+'.json';
  if(id==='astra63'||id===nocal||(id===depth&&data.summary.total===90))showHarborScores(data.summary);else showPairedScores(id==='paired'&&data.summary.by_mode?data.summary:null);
  $('body').closest('table').classList.toggle('harbor-records',study==='astra63'&&id!==depth);
@@ -282,7 +307,7 @@ async function select(){
  const table=$('body').closest('table');
  table.classList.toggle('single-archive',id===depth||id==='qwen38'||byMode(id)||id==='validation'||id==='neon');
  filter();
- if(hash)scrollToSection(anchor?hash:'experiment');
+ if(hash)scrollToSection(anchor?hash:cohort&&route!==depth?'depth-groups':'experiment');
  }catch(e){if(n===generation){display=null;showPairedScores(null);$('title').textContent='实验数据暂时无法读取';$('note').textContent=String(e);$('body').replaceChildren();$('metrics').replaceChildren();$('head').replaceChildren();$('count').textContent=''}}
 }
 for(const id of ['q','group','level','outcome'])$(id).addEventListener('input',filter);
