@@ -51,9 +51,11 @@
   function harborReplay(slug,condition,legend) {
     const result=harbor[condition][slug];
     if(result==null)return '';
-    const key=(condition==='calibrated'?'':condition+'/')+slug;
-    const params=new URLSearchParams({run:'validation-log/a63/'+key,view:'agent',from:'home',level:house.level,suite:house.suite,q:house.query});
-    return `<a class="model-run recent-run" data-model="${condition}" href="results/viewer/#${params}" aria-label="${slug} 6.3 Astra ${legend} 回放"><span>6.3 Astra · ${legend}</span><strong>${score(result)}</strong><span class="replay-link">回放 ↗</span></a>`;
+    const model=condition==='cal6'?'6 Astra':condition==='cal62'?'6.2 Astra':'6.3 Astra';
+    const prefix=condition==='cal6'?'a6/cal/':condition==='cal62'?'a62/cal/':'a63/'+(condition==='calibrated'?'':condition+'/');
+    const key=prefix+slug;
+    const params=new URLSearchParams({run:'validation-log/'+key,view:'agent',from:'home',level:house.level,suite:house.suite,q:house.query});
+    return `<a class="model-run recent-run" data-model="${condition}" href="results/viewer/#${params}" aria-label="${slug} ${model} ${legend} 回放"><span>${model} · ${legend}</span><strong>${score(result)}</strong><span class="replay-link">回放 ↗</span></a>`;
   }
   const pairedModels = ['62','6'];
   const allModels = ['62','6','qwen38'];
@@ -239,7 +241,7 @@
           <div class="task-controls"><div class="level-tabs" role="group" aria-label="选择任务难度">${Object.entries(levels).map(([k,label])=>`<button data-level="${k}" aria-pressed="${house.level===k}">${label}</button>`).join('')}</div>
           <input id="task-search" class="search" type="search" placeholder="搜索名称或编号" aria-label="搜索任务" value="${esc(house.query)}"></div>
         </div>
-        <div class="list-caption"><b id="list-count" aria-live="polite"></b><span>6.3 验证集与历史回放 · 得分 / 100</span></div>
+        <div class="list-caption"><b id="list-count" aria-live="polite"></b><span>三代 Astra 验证集与历史回放 · 得分 / 100</span></div>
         <div id="cards" class="card-grid"></div>
       </section>`;
     if(featured.length) {
@@ -285,7 +287,7 @@
         const value=evaluationScore(v), tag=value===null ? '历史分 '+score(evaluationScore(v,true)) : v.budget_stop?'达到请求上限':'';
         return `<a class="model-run" data-model="${m}" href="${to(m)}" aria-label="${esc(t.task+' '+levels[house.level]+' · '+modelNames[m]+' 回放')}"><span>${modelNames[m]}${tag?`<small>${esc(tag)}</small>`:''}</span><strong class="${value===null?'ungraded-number':''}">${value===null?'待复评':score(value)}</strong><span class="replay-link">回放 ↗</span></a>`;
       };
-      return `<article class="run-card library-card" data-task="${esc(t.task)}"><a class="card-image task-photo" href="${to(imageModel||'62')}" aria-label="${esc(t.task+' '+levels[house.level]+' 观察画面回放')}">${imageModel?`<img src="${esc(options[imageModel].poster)}" alt="${esc(t.title+' · '+modelNames[imageModel]+' 观察画面')}" loading="${index<3?'eager':'lazy'}">`:'<span class="image-placeholder">此实例未记录观察图像</span>'}<span class="card-label" data-track="${esc(t.suite)}">${esc(t.suite)}</span></a><div class="card-body"><div class="card-title-row"><h2>${esc(t.title)}</h2><span class="card-task">${esc(t.task)}</span></div>${harborReplay(slug,'nocal','纯 RGB')}${harborReplay(slug,'calibrated','RGB + 内外参')}${harborReplay(slug,'rgbd','RGB-D + 内外参')}${harborReplay(slug,'alt19','换实例')}${modelRow('62')}${modelRow('6')}${modelRow('qwen38')}</div></article>`;
+      return `<article class="run-card library-card" data-task="${esc(t.task)}"><a class="card-image task-photo" href="${to(imageModel||'62')}" aria-label="${esc(t.task+' '+levels[house.level]+' 观察画面回放')}">${imageModel?`<img src="${esc(options[imageModel].poster)}" alt="${esc(t.title+' · '+modelNames[imageModel]+' 观察画面')}" loading="${index<3?'eager':'lazy'}">`:'<span class="image-placeholder">此实例未记录观察图像</span>'}<span class="card-label" data-track="${esc(t.suite)}">${esc(t.suite)}</span></a><div class="card-body"><div class="card-title-row"><h2>${esc(t.title)}</h2><span class="card-task">${esc(t.task)}</span></div>${harborReplay(slug,'nocal','纯 RGB')}${harborReplay(slug,'calibrated','RGB + 内外参')}${harborReplay(slug,'rgbd','RGB-D + 内外参')}${harborReplay(slug,'alt19','换实例')}${harborReplay(slug,'cal62','RGB + 内外参')}${harborReplay(slug,'cal6','RGB + 内外参')}${modelRow('62')}${modelRow('6')}${modelRow('qwen38')}</div></article>`;
     }).join('')||'<p class="empty">没有匹配的任务。</p>';
   }
 
@@ -298,7 +300,7 @@
     const ticket = ++serial;
     let params = new URLSearchParams(location.hash.slice(1));
     const requested = params.get('run');
-    if(requested?.startsWith('validation-log/a63/')||requested?.startsWith('validation-log/strict/rgb-wrist-')){
+    if(/^validation-log\/(a63\/|a62?\/cal\/)/.test(requested)||requested?.startsWith('validation-log/strict/rgb-wrist-')){
       location.replace('results/viewer/'+location.hash);
       return;
     }

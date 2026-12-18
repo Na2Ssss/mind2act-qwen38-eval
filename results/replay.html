@@ -8,6 +8,6 @@ if(key){
   const previous=new URLSearchParams(location.hash.slice(1));
   const target=new URLSearchParams({run:'validation-log/'+key,view:'agent'});
   if(previous.has('step')) target.set('step',previous.get('step'));
-  location.replace((key.startsWith('a63/') ? './viewer/#' : 'https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/#')+target);
+  location.replace((/^(a63\/|a62?\/cal\/)/.test(key) ? './viewer/#' : 'https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/#')+target);
 }
 </script></body></html>

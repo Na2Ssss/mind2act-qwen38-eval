@@ -291,7 +291,7 @@
     const ticket = ++serial;
     let params = new URLSearchParams(location.hash.slice(1));
     const requested = params.get('run');
-    if (!requested?.startsWith('validation-log/a63/') && !requested?.startsWith('validation-log/strict/rgb-wrist-')) {
+    if (!/^validation-log\/(a63\/|a62?\/cal\/)/.test(requested) && !requested?.startsWith('validation-log/strict/rgb-wrist-')) {
       if (!requested) location.replace('../#astra63');
       else if (requested.startsWith('validation-log/')) location.replace('https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/' + location.hash);
       else location.replace('../../' + location.hash);
@@ -334,7 +334,7 @@
     try {
       let trial;
       if (validationKey) {
-        const {loadValidationRun} = await import('../../validation-replay.js?release=depth-archive-20261218154405');
+        const {loadValidationRun} = await import('../../validation-replay.js?release=depth-archive-20261218171830');
         trial = await loadValidationRun(validationKey,taskList);
       } else if (id.startsWith('task-') || archivedRetry) {
         const revision = record?.entry.revision;

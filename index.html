@@ -6,7 +6,7 @@
   <title>Mind2Act · 轨迹档案</title>
   <link rel="stylesheet" href="assets/style.7f0f7c64faeecfac.css"><link rel="stylesheet" href="assets/replay.a0a3d6799838f299.css"><link rel="stylesheet" href="assets/archive.e06eacad648f9d20.css">
   <link rel="stylesheet" href="assets/astra-archive.css">
-<link rel="stylesheet" href="assets/catalog.css?v=depth-archive-20261218154405"><script src="results/data/catalog.js?v=depth-archive-20261218154405"></script><script src="assets/catalog.js?v=depth-archive-20261218154405"></script></head>
+<link rel="stylesheet" href="assets/catalog.css?v=depth-archive-20261218171830"><script src="results/data/catalog.js?v=depth-archive-20261218171830"></script><script src="assets/catalog.js?v=depth-archive-20261218171830"></script></head>
 <body class="world-shell">
   <a class="skip-link" href="#main">跳转到内容</a>
   <header class="site-header">
@@ -16,8 +16,8 @@
   <main id="main"></main>
   <footer><span>Mind2Act · 从观察到行动</span><span>本地评测记录</span></footer>
   <dialog id="about-dialog" class="about-dialog"><button class="dialog-close" aria-label="关闭">×</button><h2>评测说明</h2>
-    <p>30 项任务各有 Easy、Medium、Hard 三档。6.3 Astra 的纯 RGB、RGB 加内外参、RGB-D 加内外参三组使用相同验证实例，另有 19 条换实例复测。6、6.2 和 Qwen 的历史回放保留各自的评测条件。</p>
-    <p>6.3 Astra 每局限时 30 分钟，按结束时的原生任务状态给分，不可重置。只有 RGB-D 组提供深度图，纯 RGB 组还隐藏了相机内外参和腕部安装变换。跨代实例和预算不同。</p><p>6 和 6.2 的 v1.0.9 官方 Verifier 使用原始记录复评，保留每条轨迹的物理状态和终止时刻。173 条来自 v1.0.2 仿真，7 条来自 v1.0.7。需要新场景、在线测量或补充原件的实例单列为待复评。</p>
+    <p>30 项任务各有 Easy、Medium、Hard 三档。三代 Astra 的 RGB 加内外参组使用同一批验证实例，6.3 的纯 RGB、RGB-D 组也逐题对齐，另有 19 条换实例复测。6、6.2 纯 RGB 和 Qwen 的历史回放保留各自的评测条件。</p>
+    <p>三代 Astra 的 Harbor 评测每局限时 30 分钟，按结束时的原生任务状态给分，不可重置。只有 RGB-D 组提供深度图，纯 RGB 组还隐藏了相机内外参和腕部安装变换。跨代实例和预算不同。</p><p>6 和 6.2 的 v1.0.9 官方 Verifier 使用原始记录复评，保留每条轨迹的物理状态和终止时刻。173 条来自 v1.0.2 仿真，7 条来自 v1.0.7。需要新场景、在线测量或补充原件的实例单列为待复评。</p>
     <p>Agent 通过设备 SDK 读取三路 RGB 图像、关节状态和实测末端位姿。Agent 可用本地机器人模型求解 IK，再向仿真提交关节轨迹和夹爪指令。</p>
     <p>执行结束后，独立 Verifier 调用 Mind2Act 原生评分器。6 和 6.2 的历史评测因请求触顶而结束时计 0 分。每项任务取三个难度的平均分。Mind、Act 和 Mind2Act 各自按任务取平均，再按 1∶1∶2 加权得到总分。</p>
     <p>执行记录按墙钟时间排列，包含推理和等待。三路录像按仿真物理时间同步播放。工具异常标记来自工具输出和退出码。</p>
@@ -26,6 +26,6 @@
   <noscript>请启用 JavaScript 以查看执行步骤。部分历史录像和观测图需从原归档站加载。</noscript>
   <script>window.TRACE_RUNS = Object.create(null);</script>
   <script src="data/replay-clocks.b644df333464a252.js"></script><script src="assets/replay.aab3558aef34de74.js"></script>
-  <script src="data/tasks.79b8f8a0cdf4af1f.js"></script><script src="data/astra63-replays.js?v=depth-archive-20261218154405"></script><script src="assets/app.4fc9ab6f4959dbb5.js?v=depth-archive-20261218154405"></script>
+  <script src="data/tasks.79b8f8a0cdf4af1f.js"></script><script src="data/astra63-replays.js?v=depth-archive-20261218171830"></script><script src="assets/app.4fc9ab6f4959dbb5.js?v=depth-archive-20261218171830"></script>
 </body>
 </html>

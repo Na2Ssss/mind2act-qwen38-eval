@@ -18,19 +18,25 @@ function frameURL(encoded) {
 }
 
 export async function loadValidationRun(key, taskList) {
-  const index = await read(new URL('./data/replays.json?v=depth-archive-20261218154405', import.meta.url));
+  const index = await read(new URL('./data/replays.json?v=depth-archive-20261218171830', import.meta.url));
   if (!Object.hasOwn(index,key)) throw new Error('未知轨迹');
-  const harbor=key.startsWith('a63/');
+  const harbor=/^(a63\/|a62?\/cal\/)/.test(key);
   const related=[];
   const add=(other,label)=>{
     if(other!==key && Object.hasOwn(index,other)) related.push({key:other,label,score:index[other].score});
   };
   if (harbor) {
     const slug=key.split('/').pop();
-    add('a63/'+slug,'有标定回放');
-    add('a63/nocal/'+slug,'无标定回放');
-    add('a63/rgbd/'+slug,'RGB-D 回放');
-    add('a63/alt19/'+slug,'换实例复测');
+    if (!key.includes('/alt19/')) {
+      add('a6/cal/'+slug,'6 · RGB 加标定');
+      add('a62/cal/'+slug,'6.2 · RGB 加标定');
+    }
+    add('a63/'+slug,'6.3 · RGB 加标定');
+    if (key.startsWith('a63/')) {
+      add('a63/nocal/'+slug,'6.3 · 纯 RGB');
+      add('a63/rgbd/'+slug,'6.3 · RGB-D');
+      add('a63/alt19/'+slug,'6.3 · 换实例复测');
+    }
   } else if (key.startsWith('strict/rgb-wrist-')) {
     const hint=key.startsWith('strict/rgb-wrist-hint-');
     add(hint?key.replace('-hint-','-control-'):key.replace('-control-','-hint-'),hint?'无提示回放':'有提示回放');
