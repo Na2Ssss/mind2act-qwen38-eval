@@ -4,7 +4,7 @@ const link = (text, url) => Object.assign(el('a', text), {href:url});
 const fmt = x => typeof x === 'number' ? Number(x.toFixed(2)).toString() : '—';
 const nc = x => x ?? '—';
 const levels = {easy:'Easy',medium:'Medium',hard:'Hard'};
-const depth='astra63-rgbd';
+const depth='astra63-rgbd', depth6='astra6-rgbd';
 const calibrated={'astra6-cal':'6 Astra','astra62-cal':'6.2 Astra'};
 const isCalibrated = id=>Object.hasOwn(calibrated,id);
 const firstMiss = row => row.original.score < 100;
@@ -16,12 +16,18 @@ const depthGroups = [
  [depth+'-unique', '仅 RGB-D 满分', row => gained(row) && row.unmarked.score < 100],
  [depth+'-remaining', '两轮均未满分', row => firstMiss(row) && row.score < 100]
 ];
-function showDepthGroups(rows, selected) {
+const depth6Groups = [
+ [depth6, '全部已出分', () => true],
+ [depth6+'-gains', '新增满分', gained],
+ [depth6+'-lost', '满分回落', row => !firstMiss(row) && row.score < 100],
+ [depth6+'-remaining', '两轮均未满分', row => firstMiss(row) && row.score < 100]
+];
+function showDepthGroups(rows, selected, groups) {
  const links=$('depth-groups');
  links.hidden=!rows;
  links.replaceChildren();
  if(!rows)return;
- for(const [hash,label,accept] of depthGroups){
+ for(const [hash,label,accept] of groups){
   const a=link(label+' '+rows.filter(accept).length, '#'+hash);
   if(hash===selected)a.setAttribute('aria-current','page');
   links.append(a);
@@ -37,6 +43,7 @@ const legacyModes={'6-rgb':'gpt-6-astra','62-rgb':'gpt-6.2-astra'};
 const resetModes={'62-reset-rgb':'rgb','62-reset-rgbd':'rgbd'};
 const datasets = [
  ['astra63','6.3 Astra · Harbor','astra63'],
+ [depth6,'6 Astra · RGB-D',depth6],
  ['paired','同布局 RGB / RGB-D','paired'], ['strict','纯 RGB · 禁用 reset','strict'], ['legacy','6 与 6.2 Astra','rgb-verifier-history-180'],
  ['validation','RGB-D 验证集','rgbd-validation-90'], ['neon','Gemini Neon','gemini-neon'],
  ['compare','跨布局对照','historical-rgb-rgbd-comparison'], ['pilots','协议试跑','protocol-pilots'],
@@ -47,7 +54,7 @@ const datasets = [
  ...Object.keys(resetModes).map(k=>[k,k,'paired'])
 ];
 const json = async file => {
- const response = await fetch('./data/'+file+'.json'+(file===depth||isCalibrated(file)?'?v=depth-archive-20261219010915':''));
+ const response = await fetch('./data/'+file+'.json'+(file===depth||file===depth6||isCalibrated(file)?'?v=depth-archive-20261219021202':''));
  if (!response.ok) throw Error(response.status);
  return response.json();
 };
@@ -79,7 +86,7 @@ const neonUrl = value => { const u = new URL(value); return 'https://mind2act-pr
 const motionLink = (mode, cell) => link('下载实际动作序列','https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/motion/'+mode+'/'+cell.toLowerCase().replace('/','-')+'.jsonl.gz');
 const fields = (values) => Object.entries(values).filter(([,v])=>v!=null).map(([k,v])=>k+'　'+v).join('\n');
 function replayLink(key){
- return link('打开逐步回放',((/^(a63\/|a62?\/cal\/)/.test(key)||key.startsWith('strict/rgb-wrist-')) ? './viewer/#' : 'https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/#')+new URLSearchParams({run:'validation-log/'+key,view:'agent'}));
+ return link('打开逐步回放',((/^(a63\/|a62?\/cal\/|a6\/rgbd\/)/.test(key)||key.startsWith('strict/rgb-wrist-')) ? './viewer/#' : 'https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/#')+new URLSearchParams({run:'validation-log/'+key,view:'agent'}));
 }
 function block(title,content){const d=el('div');d.append(el('h3',title),el('pre',content));return d}
 function line(title,text){const d=el('div');d.append(el('h3',title),el('p',text));return d}
@@ -123,6 +130,13 @@ function draw(id,d){
    metrics:[...(s.total===90?[['加权总分',fmt(s.weighted)]]:[]),['已出分',s.total+' / 90'],['满分任务',s.full+' / '+s.total],['三代均出分',d.rows.filter(r=>r.peer).length+' / 90'],['模型请求',s.counts.requests.toLocaleString('en-US')],['工具调用',s.counts.calls.toLocaleString('en-US')]],
    cols:[calibrated[id],calibrated[peer],'6.3 Astra','本组请求','仿真时长'],
    values:r=>[fmt(r.score)+(r.timeout?' · 超时':''),fmt(r.peer?.score),fmt(r.original.score),r.requests,fmt(r.ticks/120)+' s']});
+ }else if(id===depth6){
+  const stamp=new Date(d.as_of).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+  Object.assign(config,{title:'6 Astra · RGB-D + 内外参',
+   note:'与 6 Astra 的 RGB 加内外参组使用同一批验证实例。本组额外提供对齐的深度图。两组均不可重置，单题限时 30 分钟。深度读取按相机接口调用计数。'+(s.total<90?'优先评测原来未满分的 46 题，暂不计算整组总分。':'')+'更新于 '+stamp+'（北京时间）。',
+   metrics:[...(s.total===90?[['加权总分',fmt(s.weighted)]]:[]),['已出分',s.total+' / 90'],['满分任务',s.full+' / '+s.total],['新增满分',s.gains],['满分回落',s.lost],['读取深度的任务',s.used+' / '+s.total]],
+   cols:['RGB-D + 内外参','RGB + 内外参','分差','深度读取','模型请求'],
+   values:r=>[fmt(r.score)+(r.timeout?' · 超时':''),fmt(r.original.score),signed(r.delta),Object.values(r.depth_reads).reduce((x,y)=>x+y,0),r.requests]});
  }else if(id===depth){
   const stamp=new Date(d.as_of).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
   Object.assign(config,{title:'6.3 Astra · RGB-D + 内外参',
@@ -205,6 +219,10 @@ async function showDetails(r){
   target.append(harborDetails(r,calibrated[active]+' · 本组'));
   if(r.peer)target.append(harborDetails(r.peer,active==='astra6-cal'?'6.2 Astra':'6 Astra'));
   target.append(harborDetails(r.original,'6.3 Astra'));
+ }else if(active===depth6){
+  const {head,left_wrist,right_wrist}=r.depth_reads;
+  target.append(block('深度读取次数',fields({'头部':head||0,'左腕':left_wrist||0,'右腕':right_wrist||0})));
+  target.append(harborDetails(r,'6 Astra · RGB-D + 内外参'),harborDetails(r.original,'6 Astra · RGB + 内外参'),harborDetails(r.peer,'6.3 Astra · RGB-D + 内外参'));
  }else if(active===depth){
   const {head,left_wrist,right_wrist}=r.depth_reads;
   target.append(block('深度读取次数',fields({'头部':head||0,'左腕':left_wrist||0,'右腕':right_wrist||0})));
@@ -273,7 +291,7 @@ function filter(){
   if(active==='validation'||Object.hasOwn(resetModes,active))cell.append(replayLink((resetModes[active]||'validation')+'/'+slug),' ');
   if(active==='neon'&&r.replay)cell.append(link('逐步回放',neonUrl(r.replay)),' ');
   if(active==='strict'&&r.key.startsWith('strict/rgb-wrist-'))cell.append(replayLink(r.key),' ');
-  if(active==='astra63'||active===depth||isCalibrated(active)||compare){
+  if(active==='astra63'||active===depth||active===depth6||isCalibrated(active)||compare){
    const addReplay=(row,label)=>{
     const a=replayLink(row.key);a.textContent=label;a.setAttribute('aria-label',r.cell+' '+label);cell.append(a,' ');
    };
@@ -296,8 +314,9 @@ function filter(){
 async function select(){
  const n=++generation;
  const route=location.hash.slice(1);
- const cohort=depthGroups.find(([id])=>id===route);
- const hash=cohort?depth:route, compare=hash===alternate||hash===nocal||hash===depth;
+ const groups=route.startsWith(depth6)?depth6Groups:depthGroups;
+ const cohort=groups.find(([id])=>id===route);
+ const hash=cohort?groups[0][0]:route, compare=hash===alternate||hash===nocal||hash===depth;
  const anchor=hash==='catalog'||hash==='others';
  if(anchor && display){scrollToSection(hash);return;}
  const [study,,baseFile]=datasets.find(x=>x[0]===(compare?'astra63':hash))||datasets[0];
@@ -312,7 +331,7 @@ async function select(){
    for(const r of data.rows)r.peer=byCase.get(r.case_id);
  }
  active=id;display=draw(id,data);display.source=data.source;
- showDepthGroups(cohort?data.rows:null,route);
+ showDepthGroups(cohort?data.rows:null,route,groups);
  if(cohort)display.rows=data.rows.filter(cohort[2]);
  if(Object.hasOwn(resetModes,id))display.pairs=new Map(data.rows.filter(r=>r.mode!==resetModes[id]).map(r=>[r.cell,r]));
  $('case-link').hidden=study!=='astra63';
@@ -324,16 +343,16 @@ async function select(){
  for(const a of $('harbor-runs').querySelectorAll('a')){
   if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
- $('score-filter').hidden=!(compare||isCalibrated(id)||id==='astra63'||byMode(id)||id==='validation'||id==='qwen38'); $('cal-link').hidden=id===depth||(study!=='astra63'&&study!=='legacy'); $('pilot-link').hidden=study!=='strict';
+ $('score-filter').hidden=!(compare||isCalibrated(id)||id===depth6||id==='astra63'||byMode(id)||id==='validation'||id==='qwen38'); $('cal-link').hidden=id===depth||(study!=='astra63'&&study!=='legacy'); $('pilot-link').hidden=study!=='strict';
  for(const x of ['q','group','level','outcome'])$(x).value='';
- $('download').textContent=byMode(id)||id===depth?'下载该批次全部数据':'下载实验数据';
+ $('download').textContent=byMode(id)||id===depth||id===depth6?'下载该批次全部数据':'下载实验数据';
  $('title').textContent=display.title;$('note').textContent=display.note;$('metrics').replaceChildren(...display.metrics.map(([a,b])=>metric(a,b)));$('download').href='./data/'+file+'.json';
- if(id==='astra63'||id===nocal||((id===depth||isCalibrated(id))&&data.summary.total===90))showHarborScores(data.summary);else showPairedScores(id==='paired'&&data.summary.by_mode?data.summary:null);
+ if(id==='astra63'||id===nocal||((id===depth||id===depth6||isCalibrated(id))&&data.summary.total===90))showHarborScores(data.summary);else showPairedScores(id==='paired'&&data.summary.by_mode?data.summary:null);
  $('body').closest('table').classList.toggle('harbor-records',study==='astra63'&&id!==depth);
  $('body').closest('table').classList.toggle('alternate',compare&&id!==depth);
  const tr=el('tr');for(const name of ['任务','难度',...display.cols,'记录'])tr.append(el('th',name));$('head').replaceChildren(tr);
  const table=$('body').closest('table');
- table.classList.toggle('single-archive',isCalibrated(id)||id===depth||id==='qwen38'||byMode(id)||id==='validation'||id==='neon');
+ table.classList.toggle('single-archive',isCalibrated(id)||id===depth6||id===depth||id==='qwen38'||byMode(id)||id==='validation'||id==='neon');
  filter();
  if(hash)scrollToSection(anchor?hash:cohort&&route!==depth?'depth-groups':'experiment');
  }catch(e){if(n===generation){display=null;showPairedScores(null);$('title').textContent='实验数据暂时无法读取';$('note').textContent=String(e);$('body').replaceChildren();$('metrics').replaceChildren();$('head').replaceChildren();$('count').textContent=''}}

@@ -4,7 +4,7 @@ window.trajectoryIndex = (base, current = '') => {
   const otherArchive = 'https://mind2act-protocol-trajectories-20261117.na2ss.chatgpt.site/results/';
   const cameras = ['纯 RGB','RGB + 内外参','RGB-D + 内外参'];
   const models = [
-    ['6 Astra',       '6-rgb', 'astra6-cal', null],
+    ['6 Astra',       '6-rgb', 'astra6-cal', 'astra6-rgbd'],
     ['6.2 Astra',     '62-rgb', 'astra62-cal', 'validation'],
     ['6.3 Astra',     'astra63-nocal', 'astra63', 'astra63-rgbd']
   ];
@@ -47,7 +47,7 @@ window.trajectoryIndex = (base, current = '') => {
     ['三代自主标定','calibration/success/#runs'],['标定精度','calibration/'],['腕部测深提示','#strict'],
     ['历史复评','#legacy'],['跨布局对照','#compare'],['协议试跑','#pilots']
   ];
-  const batches = [['astra6-cal','6 RGB 加标定'],['astra62-cal','6.2 RGB 加标定'],['astra63-rgbd','6.3 RGB-D']];
+  const batches = [['astra6-rgbd','6 RGB-D'],['astra6-cal','6 RGB 加标定'],['astra62-cal','6.2 RGB 加标定'],['astra63-rgbd','6.3 RGB-D']];
   const updating = batches.filter(([id])=>scores[id].total<90);
   return `<div class="catalog-group">
     <figure class="catalog-figure">
@@ -64,7 +64,7 @@ window.trajectoryIndex = (base, current = '') => {
     </figcaption>
     ${updating.length ? `<div class="catalog-update">进行中 · 已出分 / 90　｜　最近出分（北京）　${updating.map(([id,label])=>label+' '+scores[id].stamp).join('　·　')}</div>`:''}
     </figure>
-    <div class="catalog-actions"><span>点击分数查看逐题回放</span><a href="${base}data/astra-matrix.png?v=${scores['astra6-cal'].total}" download="Mind2Act-Astra.png">下载九宫格图 ↓</a></div>
+    <div class="catalog-actions"><span>点击分数查看逐题回放</span><a href="${base}data/astra-matrix.png?v=d6-${scores['astra6-rgbd'].total}" download="Mind2Act-Astra.png">下载九宫格图 ↓</a></div>
     <div class="catalog-extras">${links.map(([text,path])=>`<a href="${base+path}"${selected(path.slice(1))}>${text}</a>`).join('')}</div>
   </div>
   <div class="catalog-group catalog-others" id="others">

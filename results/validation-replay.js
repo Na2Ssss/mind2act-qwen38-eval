@@ -18,9 +18,9 @@ function frameURL(encoded) {
 }
 
 export async function loadValidationRun(key, taskList) {
-  const index = await read(new URL('./data/replays.json?v=depth-archive-20261219010915', import.meta.url));
+  const index = await read(new URL('./data/replays.json?v=depth-archive-20261219021202', import.meta.url));
   if (!Object.hasOwn(index,key)) throw new Error('未知轨迹');
-  const harbor=/^(a63\/|a62?\/cal\/)/.test(key);
+  const harbor=/^(a63\/|a62?\/cal\/|a6\/rgbd\/)/.test(key);
   const related=[];
   const add=(other,label)=>{
     if(other!==key && Object.hasOwn(index,other)) related.push({key:other,label,score:index[other].score});
@@ -31,6 +31,8 @@ export async function loadValidationRun(key, taskList) {
       add('a6/cal/'+slug,'6 · RGB 加标定');
       add('a62/cal/'+slug,'6.2 · RGB 加标定');
     }
+    if (key.startsWith('a6/') || key.startsWith('a63/rgbd/')) add('a6/rgbd/'+slug,'6 · RGB-D');
+    if (key.startsWith('a6/rgbd/')) add('a63/rgbd/'+slug,'6.3 · RGB-D');
     add('a63/'+slug,'6.3 · RGB 加标定');
     if (key.startsWith('a63/')) {
       add('a63/nocal/'+slug,'6.3 · 纯 RGB');
