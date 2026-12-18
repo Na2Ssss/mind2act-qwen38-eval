@@ -18,16 +18,23 @@ function frameURL(encoded) {
 }
 
 export async function loadValidationRun(key, taskList) {
-  const index = await read(new URL('./data/replays.json?v=rgb-traces-1218', import.meta.url));
+  const index = await read(new URL('./data/replays.json?v=depth-archive-1218', import.meta.url));
   if (!Object.hasOwn(index,key)) throw new Error('未知轨迹');
-  const harbor=key.startsWith('a63/'), alternate=key.startsWith('a63/alt19/');
-  const nocal=key.startsWith('a63/nocal/');
-  const other=nocal?key.replace('a63/nocal/','a63/'):alternate?key.replace('a63/alt19/','a63/'):key.replace('a63/','a63/alt19/');
-  const hint=key.startsWith('strict/rgb-wrist-hint-');
-  const pair=harbor ? (Object.hasOwn(index,other)?other:key.replace('a63/','a63/nocal/'))
-    : key.startsWith('strict/rgb-wrist-') ? (hint?key.replace('-hint-','-control-'):key.replace('-control-','-hint-')) : null;
-  const counterpart=pair && Object.hasOwn(index,pair)
-    ? {key:pair,label:!harbor?(hint?'无提示回放':'有提示回放'):nocal?'有标定回放':alternate?'首轮回放':pair.includes('/nocal/')?'无标定回放':'复测回放',score:index[pair].score} : null;
+  const harbor=key.startsWith('a63/');
+  const related=[];
+  const add=(other,label)=>{
+    if(other!==key && Object.hasOwn(index,other)) related.push({key:other,label,score:index[other].score});
+  };
+  if (harbor) {
+    const slug=key.split('/').pop();
+    add('a63/'+slug,'有标定回放');
+    add('a63/nocal/'+slug,'无标定回放');
+    add('a63/rgbd/'+slug,'RGB-D 回放');
+    add('a63/alt19/'+slug,'换实例复测');
+  } else if (key.startsWith('strict/rgb-wrist-')) {
+    const hint=key.startsWith('strict/rgb-wrist-hint-');
+    add(hint?key.replace('-hint-','-control-'):key.replace('-control-','-hint-'),hint?'无提示回放':'有提示回放');
+  }
   const item = index[key], root = new URL('./motion/', import.meta.url).href, verifier = new URL('./reports/'+key+'.json', import.meta.url).href;
   const [trace, detail, report] = await Promise.all([
     read(root+'replay/'+key+'.json.gz',true), read(root+'detail/'+key+'.json.gz',true), read(verifier)
@@ -55,10 +62,8 @@ export async function loadValidationRun(key, taskList) {
       instruction:steps.find(s=>s.source==='user')?.message||'',started_at:detail.started_at,wall_s:detail.wall_s,
       physics_s:report.ticks==null?null:report.ticks/120,physics_budget_s:detail.physics_limit_ticks==null?null:detail.physics_limit_ticks/120,
       score:item.score,status:item.score>=100?'success':item.score>0?'partial':'unsolved',primary:true,termination:report.termination,
-      counterpart,
-      sameScene:harbor && !nocal && !alternate && pair.includes('/alt19/') && Object.hasOwn(index,'a63/nocal/'+key.slice(4))
-        ? {key:'a63/nocal/'+key.slice(4),label:'无标定回放',score:index['a63/nocal/'+key.slice(4)].score} : null,
-      endLabel:harbor ? ((report.timeout?'达到 30 分钟时限':({completed:'任务完成',policy_stop:'Agent 主动结束',task_failure:'任务失败',physics_budget:'物理时限结束'}[report.termination]||report.termination))+' · SDK '+report.sdk) : null,
+      related,
+      endLabel:harbor ? ((report.timeout?'达到 30 分钟时限':({completed:item.score===100?'任务完成':'环境结束',policy_stop:'Agent 主动结束',task_failure:'任务失败',physics_budget:'物理时限结束'}[report.termination]||report.termination))+' · SDK '+report.sdk) : null,
       step_count:steps.length,tool_calls:steps.reduce((n,s)=>n+s.calls.length,0),image_count:steps.reduce((n,s)=>n+s.images.length,0),
       error_steps:steps.filter(s=>s.error).map(s=>s.id),components:report.score_components,steps,
       attempts,selectedAttempt:detail.selected,videos:selected.videos,clock:selected.clock,cleanup,

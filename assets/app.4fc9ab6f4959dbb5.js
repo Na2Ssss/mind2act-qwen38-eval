@@ -48,7 +48,6 @@
   const levels = {easy:'Easy',medium:'Medium',hard:'Hard'};
   const modelNames = {'62':'6.2 Astra','6':'6 Astra','qwen38':'Qwen3.8-27B'};
   const harbor=window.ASTRA_HARBOR;
-  const harborCount=Object.values(harbor).reduce((n,batch)=>n+Object.keys(batch).length,0);
   function harborReplay(slug,condition,legend) {
     const result=harbor[condition][slug];
     if(result==null)return '';
@@ -210,7 +209,7 @@
       <section class="archive-hero" aria-labelledby="archive-title">
         <div class="archive-intro">
           <h1 id="archive-title"><span>Mind2Act</span>任务轨迹</h1>
-          <p>${taskList.length} 项任务 · 3 档难度 · ${entriesByRun.size+harborCount+4} 条回放</p>
+          <p>${taskList.length} 项任务 · 3 档难度 · 按模型与相机条件查看</p>
           <a class="results-portal" href="results/">查看全部实验结果</a> <button type="button" class="jump-library">浏览任务 <span aria-hidden="true">↓</span></button>
         </div>
         ${featured.length?`<section class="feature-module" aria-label="精选轨迹">
@@ -218,15 +217,7 @@
           <div class="feature-picker" role="group" aria-label="选择精选轨迹">${featured.map(({sample,task},i)=>`<button type="button" data-feature="${i}" aria-label="${esc(task.title)}">${esc(sample.task)}</button>`).join('')}</div>
         </section>`:''}
       </section>
-      <section class="harbor-index" aria-labelledby="harbor-title">
-        <div class="harbor-label"><h2 id="harbor-title">6.3 Astra · 验证集回放</h2><span>同一组 90 个实例 · 纯 RGB · 不可重置</span></div>
-        <div class="batch-links">
-          <a href="results/#astra63-nocal"><b>无标定</b><span>90 条回放　·　70 题满分</span><strong>75.84 <i>↗</i></strong></a>
-          <a href="results/#astra63"><b>有标定</b><span>90 条回放　·　71 题满分</span><strong>77.67 <i>↗</i></strong></a>
-          <a href="results/#astra63-alt19"><b>换实例复测</b><span>19 条回放　·　6 题满分</span><strong><i>↗</i></strong></a>
-        </div>
-        <div class="study-links"><a href="results/calibration/success/#runs">三代 Astra · 270 条轨迹与拟合步骤 ↗</a><a href="results/calibration/success/#pilot">6.2 提示对照 · 4 条轨迹 ↗</a><a href="results/calibration/">相机标定精度 ↗</a></div>
-      </section>
+      <div id="catalog">${window.trajectoryIndex('results/')}</div>
       <section class="task-summary archive-scores" aria-labelledby="score-title">
         <div class="score-intro"><h2 id="score-title">${esc(scoringRelease)} 轨迹复评</h2><p>以两版 Astra 均可复评的 ${pairCount} 个同题实例比较，Mind、Act、Mind2Act 权重为 1∶1∶2。因请求触顶结束计 0 分。${pendingTasks.length ? esc(pendingTasks.join('、'))+' 有实例待补证。' : ''}</p><small>${esc(date(window.TASK_INDEX.updated))} 上海时间更新</small></div>
         <div class="score-table-wrap">
@@ -294,7 +285,7 @@
         const value=evaluationScore(v), tag=value===null ? '历史分 '+score(evaluationScore(v,true)) : v.budget_stop?'达到请求上限':'';
         return `<a class="model-run" data-model="${m}" href="${to(m)}" aria-label="${esc(t.task+' '+levels[house.level]+' · '+modelNames[m]+' 回放')}"><span>${modelNames[m]}${tag?`<small>${esc(tag)}</small>`:''}</span><strong class="${value===null?'ungraded-number':''}">${value===null?'待复评':score(value)}</strong><span class="replay-link">回放 ↗</span></a>`;
       };
-      return `<article class="run-card library-card" data-task="${esc(t.task)}"><a class="card-image task-photo" href="${to(imageModel||'62')}" aria-label="${esc(t.task+' '+levels[house.level]+' 观察画面回放')}">${imageModel?`<img src="${esc(options[imageModel].poster)}" alt="${esc(t.title+' · '+modelNames[imageModel]+' 观察画面')}" loading="${index<3?'eager':'lazy'}">`:'<span class="image-placeholder">此实例未记录观察图像</span>'}<span class="card-label" data-track="${esc(t.suite)}">${esc(t.suite)}</span></a><div class="card-body"><div class="card-title-row"><h2>${esc(t.title)}</h2><span class="card-task">${esc(t.task)}</span></div>${harborReplay(slug,'nocal','无标定')}${harborReplay(slug,'calibrated','有标定')}${harborReplay(slug,'alt19','换实例')}${modelRow('62')}${modelRow('6')}${modelRow('qwen38')}</div></article>`;
+      return `<article class="run-card library-card" data-task="${esc(t.task)}"><a class="card-image task-photo" href="${to(imageModel||'62')}" aria-label="${esc(t.task+' '+levels[house.level]+' 观察画面回放')}">${imageModel?`<img src="${esc(options[imageModel].poster)}" alt="${esc(t.title+' · '+modelNames[imageModel]+' 观察画面')}" loading="${index<3?'eager':'lazy'}">`:'<span class="image-placeholder">此实例未记录观察图像</span>'}<span class="card-label" data-track="${esc(t.suite)}">${esc(t.suite)}</span></a><div class="card-body"><div class="card-title-row"><h2>${esc(t.title)}</h2><span class="card-task">${esc(t.task)}</span></div>${harborReplay(slug,'nocal','纯 RGB')}${harborReplay(slug,'calibrated','RGB + 内外参')}${harborReplay(slug,'rgbd','RGB-D + 内外参')}${harborReplay(slug,'alt19','换实例')}${modelRow('62')}${modelRow('6')}${modelRow('qwen38')}</div></article>`;
     }).join('')||'<p class="empty">没有匹配的任务。</p>';
   }
 
@@ -384,7 +375,7 @@
     const params = new URLSearchParams(location.hash.slice(1));
     const originLevel = params.get('level');
     const fromFit=params.get('from')==='fit';
-    const back = fromFit ? 'results/calibration/success/#runs' : params.get('from')==='legacy'?'results/#legacy':run.archiveTab ? 'results/#'+run.archiveTab : params.get('from')==='home' && Object.hasOwn(levels,originLevel)
+    const back = fromFit ? 'results/calibration/success/#runs' : ['legacy','6-rgb','62-rgb','qwen38'].includes(params.get('from'))?'results/#'+params.get('from'):run.archiveTab ? 'results/#'+run.archiveTab : params.get('from')==='home' && Object.hasOwn(levels,originLevel)
       ? taskHash(originLevel,Object.hasOwn(suiteWeights,params.get('suite'))?params.get('suite'):'all',params.get('q')||'')
       : taskHash((run.difficulty||'easy').toLowerCase());
     const entry = entriesByRun.get(run.id)?.entry;
@@ -400,7 +391,7 @@
     const initialPanel = params.has('step') || params.get('view') === 'agent' || !run.videos.length ? 'agent' : 'sim';
     const tabs = [['sim','仿真回放'],['agent','Agent 执行记录'],['result','评分与下载']];
     main.innerHTML=`
-      <a class="back-link" href="${esc(back)}">← ${fromFit?'三代 Astra 回放':(run.archiveTab || params.get('from')==='legacy') ? '实验结果' : '任务档案'}</a>
+      <a class="back-link" href="${esc(back)}">← ${fromFit?'三代 Astra 回放':(run.archiveTab || ['legacy','6-rgb','62-rgb','qwen38'].includes(params.get('from'))) ? '实验结果' : '任务档案'}</a>
       <section class="run-heading" data-suite="${esc(run.suite)}">
         <div><p class="eyebrow"><i></i>${esc(run.suite)} <span>/</span> ${esc(run.task)} <span>/</span> ${esc(run.difficulty||'Easy')}</p>
         <h1>${esc(run.title)}<span>${esc(run.task)}</span></h1>
