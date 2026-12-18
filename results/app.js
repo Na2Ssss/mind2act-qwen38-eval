@@ -54,7 +54,7 @@ const datasets = [
  ...Object.keys(resetModes).map(k=>[k,k,'paired'])
 ];
 const json = async file => {
- const response = await fetch('./data/'+file+'.json'+(file===depth||file===depth6||isCalibrated(file)?'?v=depth-archive-20261219042925':''));
+ const response = await fetch('./data/'+file+'.json'+(file===depth||file===depth6||isCalibrated(file)?'?v=depth-archive-20261219075042':''));
  if (!response.ok) throw Error(response.status);
  return response.json();
 };
