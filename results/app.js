@@ -54,7 +54,7 @@ const datasets = [
  ...Object.keys(resetModes).map(k=>[k,k,'paired'])
 ];
 const json = async file => {
- const response = await fetch('./data/'+file+'.json'+(file==='rgbd-validation-90'||file===depth||file===depth6||isCalibrated(file)?'?v=depth-archive-20261219230314':''));
+ const response = await fetch('./data/'+file+'.json'+(file==='rgbd-validation-90'||file===depth||file===depth6||isCalibrated(file)?'?v=depth-archive-20261220001008':''));
  if (!response.ok) throw Error(response.status);
  return response.json();
 };
@@ -352,7 +352,7 @@ async function select(){
  $('score-filter').hidden=!(compare||isCalibrated(id)||id===depth6||id==='astra63'||byMode(id)||id==='validation'||id==='qwen38'); $('cal-link').hidden=id===depth||(study!=='astra63'&&study!=='legacy'); $('pilot-link').hidden=study!=='strict';
  for(const x of ['q','group','level','outcome'])$(x).value='';
  $('download').textContent=byMode(id)||id===depth||id===depth6?'下载该批次全部数据':'下载实验数据';
- $('title').textContent=display.title;$('note').textContent=display.note;$('metrics').replaceChildren(...display.metrics.map(([a,b])=>metric(a,b)));$('download').href='./data/'+file+'.json'+(id==='validation'?'?v=depth-archive-20261219230314':'');
+ $('title').textContent=display.title;$('note').textContent=display.note;$('metrics').replaceChildren(...display.metrics.map(([a,b])=>metric(a,b)));$('download').href='./data/'+file+'.json'+(id==='validation'?'?v=depth-archive-20261220001008':'');
  if(id==='validation'||id==='astra63'||id===nocal||((id===depth||id===depth6||isCalibrated(id))&&data.summary.total===90))showHarborScores(data.summary);else showPairedScores(id==='paired'&&data.summary.by_mode?data.summary:null);
  $('body').closest('table').classList.toggle('harbor-records',study==='astra63'&&id!==depth);
  $('body').closest('table').classList.toggle('alternate',compare&&id!==depth);
