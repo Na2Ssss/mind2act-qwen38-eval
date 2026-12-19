@@ -61,10 +61,11 @@ window.trajectoryIndex = (base, current = '') => {
     <figcaption id="catalog-note" class="catalog-help">
       <span>总分按 Mind、Act、Mind2Act 的 1∶1∶2 加权。小字为满分题数 / 已出分题数。</span>
       <span>6 和 6.2 的纯 RGB 组各有 90 条回放，其中 84 题已复评。各组的验证实例和预算可能不同。</span>
+      <span>6.2 Astra 的 RGB-D 组保留首轮 54 题满分，其余 36 题中已有 ${scores.validation.harbor} 题按新版 Harbor 更新。</span>
     </figcaption>
     ${updating.length ? `<div class="catalog-update">进行中 · 已出分 / 90　｜　最近出分（北京）　${updating.map(([id,label])=>label+' '+scores[id].stamp).join('　·　')}</div>`:''}
     </figure>
-    <div class="catalog-actions"><span>点击分数查看逐题回放</span><a href="${base}data/astra-matrix.png?v=d6-${scores['astra6-rgbd'].total}" download="Mind2Act-Astra.png">下载九宫格图 ↓</a></div>
+    <div class="catalog-actions"><span>点击分数查看逐题回放</span><a href="${base}data/astra-matrix.png?v=d62-${scores.validation.harbor}" download="Mind2Act-Astra.png">下载九宫格图 ↓</a></div>
     <div class="catalog-extras">${links.map(([text,path])=>`<a href="${base+path}"${selected(path.slice(1))}>${text}</a>`).join('')}</div>
   </div>
   <div class="catalog-group catalog-others" id="others">
