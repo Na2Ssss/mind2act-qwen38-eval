@@ -18,7 +18,7 @@ function frameURL(encoded) {
 }
 
 export async function loadValidationRun(key, taskList) {
-  const index = await read(new URL('./data/replays.json?v=depth-archive-20261219142433', import.meta.url));
+  const index = await read(new URL('./data/replays.json?v=depth-archive-20261219164011', import.meta.url));
   if (!Object.hasOwn(index,key)) throw new Error('未知轨迹');
   const harbor=/^(a63\/|a62?\/cal\/|a6\/rgbd\/)/.test(key);
   const related=[];
